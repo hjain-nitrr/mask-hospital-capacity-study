@@ -1,0 +1,41 @@
+{
+  "previous_rerun_reused_byte_for_byte": {
+    "empirical/validation_05/results.json": true,
+    "empirical/validation_05/predictions.csv": true,
+    "empirical/validation_05/bootstrap.csv": true,
+    "empirical/feasible_06/policies.json": true,
+    "empirical/feasible_06/policies.csv": true
+  },
+  "figure_and_trajectory_rerun": {
+    "autumn_policy_trajectories.png": true,
+    "italy_autumn_fit.png": true,
+    "italy_spring_fit.png": true,
+    "matched_policy_trajectories.csv": true,
+    "spring_policy_trajectories.png": true
+  },
+  "sha256": {
+    "CITATION.cff": "8d1408dc9f0e8cfbac38d1aa996e384e6ec34aba277fc592e46ab3d0b6ee8852",
+    "empirical/data_dictionary.md": "0e2b99a57d1eb4b07858ba49c0ded576b06476c3e11a89868a068ac1a160c443",
+    "empirical/feasible_06/policies.csv": "fff31ff79a2afbf8dcc9657e795b8ec61973aaacdf1254fece396a3780f47d6a",
+    "empirical/feasible_06/policies.json": "a144caf0b765b049a58694089e0d83052c78b5c8a8f8291e92d187689c2a5edd",
+    "empirical/feasible_control.py": "6f9d30110380d396b4a7f9faf9a5ff900c56ca42b49534325eefd47e9d4513fb",
+    "empirical/italy_national_raw.csv": "a5eeb4839330f101622daf2989e8ef357ebdad0e16e1a45167c60f1096d72048",
+    "empirical/linear_smooth.py": "4b1f7efb9c7201f715e391d9a0781789ac9ba88d03aa27b4c47c1009b1ef288e",
+    "empirical/pilot_real_data.py": "d4bd3703409ea3fc67fef50b4c4f13cfc4ce3e69d43ecf473fa3fec3e6e83b7c",
+    "empirical/pilot_smooth.py": "9d426ac705ae697adc4e3a798b4164ecc64a510b8f1b40431347248a3274d734",
+    "empirical/plot_control_trajectories.py": "a72d8f8f84b156ab267e14910474a010ffa61ef9941c41ee333e717013513092",
+    "empirical/source_provenance.json": "90ec6c818fc4b7efbe7ad538772f4ca474c1b868b77cc04f1d352c2dacf34233",
+    "empirical/validate_two_waves.py": "79f15bfce0e7eb38c74e1d24b91b8ad815d34745fbe49f21a3795a110dce484b",
+    "empirical/validation_05/bootstrap.csv": "3e3a3eb7f292e3ea927e9a2d2e7c0cd17ced496189f1bff00ea142a181ef349b",
+    "empirical/validation_05/predictions.csv": "3aec67056b8bb793493a06d40bc7a0e0bf2028d71005ddba08f031f8148e2afb",
+    "empirical/validation_05/results.json": "d590576edb020a116a23dbefac99037691921aef25120ba52e3dc36aedf9fb07",
+    "figures/autumn_policy_trajectories.png": "500ac348d1dbe70a5c5e7cb705f364e415b236d6fe1ce630288ac2cae5d22ea2",
+    "figures/italy_autumn_fit.png": "d6e185de462ef7006779e5ca993bac41e447fe0620bf68e4f1a8342c62bc0ae9",
+    "figures/italy_spring_fit.png": "aeb996e2f54cc1d801ba3445f3a35c6320779282772a89728d033a1529f0b4e6",
+    "figures/spring_policy_trajectories.png": "177c0e8ad4d427edff9d81543d68c1ad50a932cad5b659782ce5d01b0ba3ffe6",
+    "plot_fits.py": "71f56b08f07f52d34a9b05f7b3c0dcea32422e4babf5185b95158060e9e48f86",
+    "README.md": "c1a29e14d4b72ee4cc409d15af4e68569114e3639f7fca5be73036d35e80a677",
+    "requirements.txt": "7be1cc2e24f1045dea269dd126a1dcee140e2dbd4413cc2aa4353111f0dd2c8d",
+    "results/matched_policy_trajectories.csv": "d1432c43dde169fbff78a13220161f5925828adb8cf9cffbc99611d951c8e453"
+  }
+}

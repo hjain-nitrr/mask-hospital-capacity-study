@@ -1,0 +1,63 @@
+{
+  "parameters": {
+    "Lambda": 15,
+    "mu": 0.01,
+    "sigma": 0.8,
+    "r": 0.021,
+    "rh": 0.00251,
+    "mui": 0.25,
+    "xi": 0.0001,
+    "kappa": 0.0014,
+    "em": 0.5,
+    "p0": 0.46,
+    "Href": 100,
+    "beta": 0.00036536785714285719,
+    "targetR0": 0.99
+  },
+  "configuration": {
+    "mode": "pilot",
+    "evaluationHorizon": 365,
+    "followupLimit": 16000,
+    "RelTol": 1E-8,
+    "AbsTol": 1E-10,
+    "MaxStep": 2,
+    "sampleStep": 0.5,
+    "attractorTol": 5E-5,
+    "residualTol": 1E-7,
+    "stateTolerance": 1E-6,
+    "makeFigures": false,
+    "coverages": [
+      0.46,
+      0.65,
+      0.85,
+      1
+    ],
+    "durations": [
+      0,
+      10,
+      30,
+      60,
+      120,
+      240
+    ],
+    "seedFactors": [
+      0.9,
+      1,
+      1.1
+    ],
+    "bedFactors": [
+      0.99,
+      1,
+      1.01
+    ]
+  },
+  "metadata": {
+    "matlab_version": "24.1.0.3050227 (R2024a) Update 8",
+    "source": "Original four-state equation labelled model",
+    "parameter_origin": "Constructed illustrative scenario using stated table values and explicit choices",
+    "claim_limit": "A finite grid in an illustrative bistable regime; no empirical fit or global threshold estimate",
+    "outcome_definition": "Convergence within state and residual tolerances after restoring baseline coverage",
+    "metrics_window": "365 days for every row; long followup is used only for attractor classification",
+    "minimum_definition": "Smallest successful TESTED duration, not a proven or continuous optimum"
+  }
+}

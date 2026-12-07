@@ -1,0 +1,8 @@
+{
+  "source_url": "https://raw.githubusercontent.com/pcm-dpc/COVID-19/master/dati-andamento-nazionale/dpc-covid19-ita-andamento-nazionale.csv",
+  "download_date": "2026-12-06",
+  "full_source_sha256": "30f6a1bd3aa3d99d9072af0e9be8ab23c7cab78e09651e1017b37ae0b97a050b",
+  "extract_sha256": "a5eeb4839330f101622daf2989e8ef357ebdad0e16e1a45167c60f1096d72048",
+  "rows": 114,
+  "license": "CC BY 4.0"
+}
