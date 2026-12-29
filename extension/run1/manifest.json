@@ -1,0 +1,219 @@
+{
+  "schema_version": 2,
+  "claim_id": "weekly_and_release",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "extension/evaluate.py",
+    "extension/run1"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.14.3"
+      },
+      {
+        "name": "Python",
+        "version": "3.14.3"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.1"
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.1"
+      }
+    ],
+    "hardware": "Windows-11-10.0.26300-SP0"
+  },
+  "mathematics": {
+    "assertion_tested": "Check feasible weekly schedules, first-order gaps, relative cost frontiers, sensitivity in fitted scenarios and sufficient release times.",
+    "coefficient_domain": "double precision",
+    "conventions": "J = infectious plus hospitalized person-days. Cost = ten percentage point prevention days plus price times staffed extra bed days.",
+    "inputs": [
+      "Italian fits, schedules, block refits, rolling fits, duration brackets, illustrative rates"
+    ],
+    "bounds": {
+      "schedules": 72,
+      "refits": 96,
+      "release_tests": 27
+    },
+    "non_claims": [
+      "No global optimality, causal, monetary or clinical inference"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-29T11:54:10.440825+00:00",
+    "runtime_seconds": 13.318948,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 300.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "extension/evaluate.py",
+    "italy/empirical/feasible_control.py",
+    "italy/empirical/check_control_adjoint.py",
+    "italy/empirical/pilot_real_data.py",
+    "italy/empirical/italy_national_raw.csv",
+    "italy/empirical/validation_05/results.json",
+    "italy/empirical/feasible_06/policies.json",
+    "italy/results/policy_sensitivity.csv",
+    "italy/rolling/fitted_parameters.csv",
+    "certificate/duration_study.py",
+    "campaign/data/configuration.json",
+    "certificate/results/duration_brackets.csv"
+  ],
+  "input_artifacts": [
+    {
+      "path": "extension/evaluate.py",
+      "sha256": "0bd6015d733607cd423c6ec271eaccd577f2c927af9cc0deeb184e5d92a1d99e",
+      "sha256_after": "0bd6015d733607cd423c6ec271eaccd577f2c927af9cc0deeb184e5d92a1d99e"
+    },
+    {
+      "path": "italy/empirical/feasible_control.py",
+      "sha256": "6f9d30110380d396b4a7f9faf9a5ff900c56ca42b49534325eefd47e9d4513fb",
+      "sha256_after": "6f9d30110380d396b4a7f9faf9a5ff900c56ca42b49534325eefd47e9d4513fb"
+    },
+    {
+      "path": "italy/empirical/check_control_adjoint.py",
+      "sha256": "18be399dc484e56f559a6f1728e4a18891443c18ba3597bc0bd3992a25a98b59",
+      "sha256_after": "18be399dc484e56f559a6f1728e4a18891443c18ba3597bc0bd3992a25a98b59"
+    },
+    {
+      "path": "italy/empirical/pilot_real_data.py",
+      "sha256": "d4bd3703409ea3fc67fef50b4c4f13cfc4ce3e69d43ecf473fa3fec3e6e83b7c",
+      "sha256_after": "d4bd3703409ea3fc67fef50b4c4f13cfc4ce3e69d43ecf473fa3fec3e6e83b7c"
+    },
+    {
+      "path": "italy/empirical/italy_national_raw.csv",
+      "sha256": "a5eeb4839330f101622daf2989e8ef357ebdad0e16e1a45167c60f1096d72048",
+      "sha256_after": "a5eeb4839330f101622daf2989e8ef357ebdad0e16e1a45167c60f1096d72048"
+    },
+    {
+      "path": "italy/empirical/validation_05/results.json",
+      "sha256": "d590576edb020a116a23dbefac99037691921aef25120ba52e3dc36aedf9fb07",
+      "sha256_after": "d590576edb020a116a23dbefac99037691921aef25120ba52e3dc36aedf9fb07"
+    },
+    {
+      "path": "italy/empirical/feasible_06/policies.json",
+      "sha256": "a144caf0b765b049a58694089e0d83052c78b5c8a8f8291e92d187689c2a5edd",
+      "sha256_after": "a144caf0b765b049a58694089e0d83052c78b5c8a8f8291e92d187689c2a5edd"
+    },
+    {
+      "path": "italy/results/policy_sensitivity.csv",
+      "sha256": "bd276624c21cb96880ccd7ec8b6629f6a24b69b70e607cb62c24a79de0e128bc",
+      "sha256_after": "bd276624c21cb96880ccd7ec8b6629f6a24b69b70e607cb62c24a79de0e128bc"
+    },
+    {
+      "path": "italy/rolling/fitted_parameters.csv",
+      "sha256": "74e49d98a3c993d136bf3a4540b53f089f54e215a3a253061107bc3898fc2152",
+      "sha256_after": "74e49d98a3c993d136bf3a4540b53f089f54e215a3a253061107bc3898fc2152"
+    },
+    {
+      "path": "certificate/duration_study.py",
+      "sha256": "ffc177ee82bed2d4760ad3e6ba0e63bdfa7d08ef29778b1bb35bcf9271e0b503",
+      "sha256_after": "ffc177ee82bed2d4760ad3e6ba0e63bdfa7d08ef29778b1bb35bcf9271e0b503"
+    },
+    {
+      "path": "campaign/data/configuration.json",
+      "sha256": "588d9803471b3425e279ed403fba246b22f9bcec38e744d21384c9316089ab74",
+      "sha256_after": "588d9803471b3425e279ed403fba246b22f9bcec38e744d21384c9316089ab74"
+    },
+    {
+      "path": "certificate/results/duration_brackets.csv",
+      "sha256": "cae7464da66a4c8042e98676750719812d7c6aa51e0596c8d65ef9868fd47b0d",
+      "sha256_after": "cae7464da66a4c8042e98676750719812d7c6aa51e0596c8d65ef9868fd47b0d"
+    }
+  ],
+  "output_directory": "extension/run1",
+  "declared_results": [
+    "extension/run1/checks.csv",
+    "extension/run1/cost.csv",
+    "extension/run1/frontiers.csv",
+    "extension/run1/prices.csv",
+    "extension/run1/transfer.csv",
+    "extension/run1/release.csv"
+  ],
+  "outputs": [
+    {
+      "path": "extension/run1/stdout.txt",
+      "sha256": "783f472cc1bef70929de8c6bca0a5fa9aae8e7a38e9fd5d5e077c3853ee50f47",
+      "kind": "log"
+    },
+    {
+      "path": "extension/run1/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "extension/run1/checks.csv",
+      "sha256": "e506c8a491f1ab78f2550e79e9d5279103fe75fc347e1a9d1620d67ffdc2b4ef",
+      "kind": "result"
+    },
+    {
+      "path": "extension/run1/cost.csv",
+      "sha256": "e3f3130641fa34b247246d5ca5d4996ab021ee8f03e9ddf2d3bf4db199ede29f",
+      "kind": "result"
+    },
+    {
+      "path": "extension/run1/frontiers.csv",
+      "sha256": "97f9f8d40da010851a3eb0ea706cf0aac8bee10c8cb209f0d57ca32b43cf6da6",
+      "kind": "result"
+    },
+    {
+      "path": "extension/run1/prices.csv",
+      "sha256": "9a9544c37c9c3dc05f28c92dc387401955d017f6a7d384414236fe9f6055dd3c",
+      "kind": "result"
+    },
+    {
+      "path": "extension/run1/transfer.csv",
+      "sha256": "96cb94c42c6c947c4bd96f4b18cf945942797848330a31830415da586e033477",
+      "kind": "result"
+    },
+    {
+      "path": "extension/run1/release.csv",
+      "sha256": "e35941e580a16984ef286131bb2dca02daeb16ea148b8ec95e705c1ca49825a1",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The contract did not declare execution_artifacts, so its artifact list was not checked against --input.",
+    "The thread cap uses conventional environment variables; a child program may ignore them."
+  ]
+}

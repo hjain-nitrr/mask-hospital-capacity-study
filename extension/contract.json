@@ -1,0 +1,38 @@
+{
+  "claim_id": "weekly_and_release",
+  "mathematics": {
+    "assertion_tested": "Check feasible weekly schedules, first-order gaps, relative cost frontiers, sensitivity in fitted scenarios and sufficient release times.",
+    "coefficient_domain": "double precision",
+    "conventions": "J = infectious plus hospitalized person-days. Cost = ten percentage point prevention days plus price times staffed extra bed days.",
+    "inputs": [
+      "Italian fits, schedules, block refits, rolling fits, duration brackets, illustrative rates"
+    ],
+    "bounds": {
+      "schedules": 72,
+      "refits": 96,
+      "release_tests": 27
+    },
+    "non_claims": [
+      "No global optimality, causal, monetary or clinical inference"
+    ]
+  },
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.14.3"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.1"
+    },
+    {
+      "name": "scipy",
+      "version": "1.18.1"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}
