@@ -22,6 +22,7 @@ python italy/empirical/validate_two_waves.py --output reruns/primary
 python italy/empirical/rolling_validation.py --output reruns/rolling
 python italy/empirical/feasible_control.py --fits reruns/primary/results.json --output reruns/weekly
 python italy/empirical/policy_sensitivity.py --fits reruns/primary/results.json --bootstrap reruns/primary/bootstrap.csv --policies reruns/weekly/policies.json --output reruns/policy_sensitivity.csv
+python italy/empirical/check_control_adjoint.py --fits reruns/primary/results.json --output reruns/adjoint_checks.json
 python dynamics/theoretical_branches.py --config campaign/data/configuration.json --output reruns/equilibria
 python dynamics/hopf_checks.py --config campaign/data/configuration.json --output reruns/hopf
 python render_plos_results.py --previews reruns/figures_png --tiff reruns/figures_tiff --manuscript reruns/latex
