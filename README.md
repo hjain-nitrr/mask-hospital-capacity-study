@@ -1,15 +1,38 @@
-# Mask and hospital-capacity study
+# Mask campaigns and hospital capacity
 
-Replication materials for **Bifurcation and Budget-Constrained Optimal Control of Airborne Disease Transmission under Limited Hospital Beds**, by Arvind Kumar Sinha and Himanshu Jain.
+Replication files for *Hospital-bed limits and the lasting effects of temporary mask campaigns in an airborne disease model*, by Arvind Kumar Sinha and Himanshu Jain.
 
-| File or folder | Contents |
+The Italian Department of Civil Protection supplied the public aggregate surveillance data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [source repository](https://github.com/pcm-dpc/COVID-19), extraction dates, source hash, data dictionary, and exact 114-row extract are recorded under `italy/empirical/`. The two pre-window rows initialize occupancy. The other 112 rows supply daily new positives and occupancy in symptomatic wards and intensive care in two 2020 windows.
+
+| Results | Underlying data |
 | --- | --- |
-| [Study notes and tables](supplementary_material.pdf) | Parameter estimates, intervention comparisons and finite-campaign checks |
-| [Italian analysis](italy/) | Exact data extract, source documentation, Python fitting and control code, estimates, predictions, policy schedules and figures |
-| [Finite-campaign analysis](campaign/) | MATLAB simulation and solver verification code, parameters, run results and figures |
-| [Reproduction instructions](README.txt) | Commands and software versions for both analyses |
-| [Checksums](SHA256SUMS.txt) | SHA-256 checksums for the archived files |
+| Equilibria and periodic orbits, Fig 1 | `dynamics/equilibria/` and `dynamics/hopf/` |
+| Campaign outcomes, Fig 2 | `campaign/data/` and `campaign/checks/` |
+| Primary forecast errors and fits, Table 1 and Fig 3 | `italy/empirical/validation_05/` |
+| Cutoff, capacity, and reporting sensitivity, Fig 4 | `italy/rolling/` |
+| Intervention schedules and sensitivity, Fig 5 | `italy/empirical/feasible_06/` and `italy/results/policy_sensitivity.csv` |
 
-The surveillance observations come from the [Italian Department of Civil Protection](https://github.com/pcm-dpc/COVID-19) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The date-filtered extract is in `italy/empirical/italy_national_raw.csv`. Details of the source snapshot and transformations are in `italy/empirical/source_provenance.json`.
+## Reproduce the analyses
 
-The weekly intervention results are conditional on fitted transmission and assumed bed capacity, reporting, and effort limits. The numerical checks cover the Italian case study and the finite-campaign experiment. The original continuation inputs and legacy joint-control program were unavailable for archiving.
+Run from the directory containing this README. Use fresh output paths when rerunning. Dependencies are specified in `requirements.txt`. Results use counts or model days unless specified otherwise. Weekly intervention effort is dimensionless.
+
+```sh
+python -m pip install -r requirements.txt
+python italy/empirical/validate_two_waves.py --output reruns/primary
+python italy/empirical/rolling_validation.py --output reruns/rolling
+python italy/empirical/feasible_control.py --fits reruns/primary/results.json --output reruns/weekly
+python italy/empirical/policy_sensitivity.py --fits reruns/primary/results.json --bootstrap reruns/primary/bootstrap.csv --policies reruns/weekly/policies.json --output reruns/policy_sensitivity.csv
+python dynamics/theoretical_branches.py --config campaign/data/configuration.json --output reruns/equilibria
+python dynamics/hopf_checks.py --config campaign/data/configuration.json --output reruns/hopf
+python render_plos_results.py --previews reruns/figures_png --tiff reruns/figures_tiff --manuscript reruns/latex
+```
+
+The last command uses the archived results. The fitting scripts use fixed random seeds. Numerical results can differ slightly across platforms.
+
+```matlab
+addpath('campaign/code');
+run_mask_pulse_study('reruns/campaign','pilot',false);
+verify_pulse_study('reruns/campaign/study_inputs_and_results.mat','reruns/campaign_check');
+```
+
+The cutoff comparison is retrospective and its test dates overlap. Policy sensitivity applies fixed schedules to block-residual refits. The campaigns and local Hopf calculations use illustrative rates.

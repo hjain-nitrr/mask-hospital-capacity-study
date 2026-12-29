@@ -1,0 +1,24 @@
+{
+  "training_days": [
+    28,
+    35,
+    42
+  ],
+  "forecast_days": 14,
+  "capacity_assumptions": [
+    40000,
+    50000,
+    75000
+  ],
+  "reporting_assumptions": [
+    0.1,
+    0.25,
+    0.5
+  ],
+  "starts": 5,
+  "random_seed": 86271,
+  "python": "3.14.3",
+  "numpy": "2.5.1",
+  "scipy": "1.18.1",
+  "note": "Retrospective sensitivity analysis. Forecast windows overlap."
+}
