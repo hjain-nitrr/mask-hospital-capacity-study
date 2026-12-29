@@ -113,7 +113,7 @@ def primary_fit(folders):
                 ax.text(.5, 1.05, wave.capitalize(), transform=ax.transAxes, ha="center", weight="bold")
             label(ax, "ABCD"[outcome_no*2+wave_no])
     axs[0, 0].legend(loc="lower left", frameon=False, markerscale=1.6)
-    save(fig, "Fig3", folders)
+    save(fig, "Fig4", folders)
 
 
 def rolling(folders, manuscript):
@@ -145,7 +145,7 @@ def rolling(folders, manuscript):
         ax.set_ylim(5.65, -.65)
         ax.text(.02, 1.04, panel, transform=ax.transAxes, fontweight="bold")
     axs[1].legend(title="Reporting fraction", loc="upper right", frameon=True)
-    save(fig, "Fig4", folders)
+    save(fig, "Fig5", folders)
     fits = pd.read_csv(ROOT / "italy/rolling/fitted_parameters.csv")
     assert len(fits) == 72 and fits.max_relative_solver_difference.max() < 1e-5
     prose = (
@@ -188,7 +188,7 @@ def policy(folders, manuscript):
         ax.text(.03, 1.045, f"{panel}   {wave.capitalize()}, $g={g:.2f}$", transform=ax.transAxes, weight="bold")
     for ax in axs[-1]:
         ax.set_xlabel("Burden reduction (%)")
-    save(fig, "Fig5", folders)
+    save(fig, "Fig6", folders)
     paired = sensitivity.pivot(index=["wave", "budget", "draw"], columns="policy", values="reduction")
     wins = int((paired.prevention_only > paired.beds_only).sum())
     spread = np.abs(paired.joint - paired.prevention_only).max()

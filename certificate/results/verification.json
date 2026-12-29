@@ -1,0 +1,18 @@
+{
+  "sampled_campaign_durations": 648,
+  "detected_transitions": 27,
+  "maximum_bracket_width": 0.0390625,
+  "independent_endpoint_matches": 54,
+  "matches_with_original_subset": 162,
+  "longest_endpoint_followup": 18150.979315823563,
+  "maximum_release_state_solver_difference": 1.6703916116966869e-07,
+  "equal_effort_scenarios": 6,
+  "input_sha256": {
+    "campaign/data/configuration.json": "588d9803471b3425e279ed403fba246b22f9bcec38e744d21384c9316089ab74",
+    "campaign/data/pulse_runs.csv": "5368bfcd0f7cc22d066692d9b5c15e2d954361d3530fdf5dd205c0c16fc24c47",
+    "certificate/results/sampled_durations.csv": "10b99298590f93772ada494db74aff07dd76e601b9d986553060ec582510da11",
+    "certificate/results/duration_brackets.csv": "cae7464da66a4c8042e98676750719812d7c6aa51e0596c8d65ef9868fd47b0d",
+    "certificate/results/solver_checks.csv": "701b45877d3787e03b476c338560b6012ed271612094318ba1f789c806a1fff5",
+    "certificate/results/equal_effort.csv": "5d873b94cdaaeb29504abe847329f5f3edd76daa214b15d694732d9baa225a33"
+  }
+}
