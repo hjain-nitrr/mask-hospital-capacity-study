@@ -24,6 +24,7 @@ Run the Python commands below from the repository root with the versions in requ
 - continuation/isolate.py uses rational polynomial arithmetic for the numerator of the third Hurwitz determinant. The table roots.csv stores rational endpoints and numerical diagnostics. The column accepted checks the upper branch, a conjugate pair and the two other eigenvalues. For all-real spectra the reported real part belongs to the first eigenvalue returned. counts.csv gives turning points and counts for eight coefficients. Zero Iturn denotes a forward branch.
 - continuation/compute.py solves a periodic boundary value problem. Branches 1 and 2 approach the same supercritical family from opposite ends. Branch 3 gives the single supercritical case. Branches 4 and 5 are locally subcritical. The two negative target flags on branch 4 request fixed R0 = 1.07. Each row of cycles.csv gives the amplitude above endemic I, period, extrema, largest nontrivial multiplier modulus rho, distance of the trivial multiplier from one, one-period return error, maximum sampled path difference and maximum normalized RMS residual. The corresponding branch files contain S and I in row order, in 201 equally spaced samples including both endpoints. The renderer interpolates along each individual orbit for display.
 - continuation/validate.py independently refines the two cycles at R0 = 1.07 using RK45 and Newton shooting. shooting.csv contains peak states, periods, nontrivial multiplier moduli, residuals and equilibrium spectral abscissa. The 177 collocation results and 20 local shooting results are separate calculations, not a pooled sample. All fold locations for periodic orbits are approximate. No global continuation or homoclinic connection is claimed.
+- continuation/local_check.py refines the first collocation point from each of the five Hopf points using RK45 and Newton shooting at fixed transmission. See local_check.csv. These five refinements are checks of existing collocation solutions. The earlier set of 20 accepted shooting orbits only covers the first four Hopf points.
 - The new article renderer generates 17 numbered TIFFs, previews and each panel in EPS, PNG and TIFF. It does not read the older EPS panels. The archived manifest records inputs and outputs for the new numerical run. Compare numerical values with tolerances across platforms.
 
 ## Reading the additional analyses
@@ -51,6 +52,7 @@ python certificate/duration_study.py --config campaign/data/configuration.json -
 python italy/empirical/plot_control_trajectories.py --fits italy/empirical/validation_05/results.json --policies italy/empirical/feasible_06/policies.json --output reruns/paths
 python extension/evaluate.py reruns/extension
 python continuation/run.py reruns/continuation
+python continuation/local_check.py reruns/continuation
 python continuation/figures.py reruns/article
 ```
 
