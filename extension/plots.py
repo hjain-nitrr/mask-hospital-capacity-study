@@ -15,16 +15,16 @@ png=target/'figure_previews';tif=target/'figure_uploads'
 for folder in [png,tif]:folder.mkdir(parents=True,exist_ok=True)
 blue,red,green,grey=old.BLUE,old.ORANGE,old.GREEN,'#38404A'
 def tune(fig,name,folders):
-    if name=='Fig5':
+    if name=='Fig5' and len(fig.axes)==2:
         a,b=fig.axes
         a.set_xticks([1,1.1,1.2,1.3,1.4],['1.0','1.1','1.2','1.3','1.4'])
         a.minorticks_off()
         b.get_legend().remove()
         fig.legend(*b.get_legend_handles_labels(),ncols=3,loc='outside upper center',frameon=False,title='Reporting fraction')
-    if name=='Fig4':
+    if name=='Fig4' and len(fig.axes)==4:
         a=fig.axes[0];a.get_legend().remove()
         fig.legend(*a.get_legend_handles_labels(),ncols=3,loc='outside upper center',frameon=False)
-    if name=='Fig1':
+    if name=='Fig1' and len(fig.axes)==4:
         for a in fig.axes:
             for v in a.texts:v.set_position((.02,1.10))
     _save(fig,name,folders)
