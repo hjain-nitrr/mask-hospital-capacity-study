@@ -7,10 +7,10 @@ root=Path(sys.argv[1])
 for folder in ['panels/PNG','figure_uploads','figure_previews']:
     (root/folder).mkdir(exist_ok=True,parents=True)
 font=ImageFont.truetype(font_manager.findfont('Arial'),44)
-for n,count in [(4,2),(5,2),(6,4),(7,4),(8,4)]:
+for n,count in [(4,2),(5,2),(6,4),(7,6),(8,4)]:
     canvas=Image.new('RGB',(2232,837*(count//2)),'white')
     pen=ImageDraw.Draw(canvas)
-    for j,letter in enumerate('ABCD'[:count]):
+    for j,letter in enumerate('ABCDEF'[:count]):
         name=f'Fig{n}{letter}'
         path=root/f'panels/TIFF/{name}.tif'
         with Image.open(path) as raw:

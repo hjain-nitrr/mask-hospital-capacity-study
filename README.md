@@ -35,15 +35,23 @@ copyfile(fullfile(raw,'eq7.mat'),fullfile(raw,'fine','eq7.mat'));
 mask_run(mc,fullfile(raw,'fine'),'fine4');
 mask_extract(raw,data);
 mask_plot(data,target);
+section_run(mc,raw,data);
+phase_plot(data,target);
 ```
 
-For an exact replot of the archived numerical data, set base, src and target as above, add src to the MATLAB path, then run `mask_plot(fullfile(src,'results'),target)`. This replot uses MATLAB and needs no new continuation run. From the repository root run `python matcont/assemble.py reruns/article` to assemble the TIFF figures and PNG previews. Run `python matcont/check.py` to compare the archived MatCont results against the independent results. Install the Python packages in requirements.txt and the Arial font.
+For an exact replot of the archived numerical data, set base, src and target as above, add src to the MATLAB path, then set `data=fullfile(src,'results');` and run `mask_plot(data,target); phase_plot(data,target);`. The latter also regenerates the MATLAB trajectory summaries in data. To preserve the exact bytes of the archived results, use a working copy of the results folder. This replot uses MATLAB and needs no new continuation run. From the repository root run `python matcont/assemble.py reruns/article` to assemble the TIFF figures and PNG previews. Run `python matcont/check.py` to compare the archived MatCont results against the independent results. Install the Python packages in requirements.txt and the Arial font.
 
 The model file uses R0 as active parameter and kappa as fixed parameter. The disease-free branch and endemic branch are followed separately. The first point of each periodic family is the Hopf predictor, excluded from cycle extrema and stability summaries. The plot uses the calculated Hopf point itself at zero amplitude. The runs starting from either end of the two-Hopf family overlap. Fig 5A joins the two sets of calculated points at R0 = 0.978. The two interpolated peaks agree within 0.00004 people there. For the remaining branches, endpoints away from a labelled bifurcation reflect the chosen continuation range.
 
 The saved MAT file contains all equilibrium coordinates, mesh summaries, cycle extrema, periods, multiplier moduli and the S and I projections used in the figures. The equilibrium structures contain the coordinates in rows S, E, I, H and R0, along with spectral abscissae, turning point and Hopf indices. The five cycle structures follow the order of hopf.csv. The last column of hopf.csv divides the MatCont coefficient by the angular frequency to match the manuscript convention. In sections.csv, branches 4 and 5 are the two subcritical cases, while 6 repeats branch 4 at the higher resolution. The fixed R0 sections in Figs 6 and 7 were located by MatCont user functions. Fold estimates at 60 and 90 intervals are given in fold.csv. For Fig 8 the peak displacement is relative to the upper equilibrium interpolated along the MatCont branch. The square at the fold denotes a stability boundary and is excluded from the stable and unstable subsets.
 
 The Python script continuation/figures.py renders the other figures. It skips Figs 4–8 so it cannot overwrite the MATLAB outputs.
+
+## Added phase portraits in Fig 7E and F
+
+The extra section of the unstable cycle at R0 = 0.75 uses mask_section.m with the same equations and a single new MatCont user function. The mesh coordinates z, period T, maximum nontrivial multiplier modulus rho and error in the neutral multiplier are in section075.mat. The two starting states for the MATLAB ode45 trajectories are (660,12,35,94) and (840,12,35,94). These are illustrative choices and have different total populations. The plots use a quarter-day sampling interval to day 3000. In phase11.csv, phase12.csv, phase21.csv and phase22.csv the first digit selects R0 (0.75 or 1.12), the second selects the starting state in the order given, and the three columns give day, S and I at two-day intervals. The trajectories are projections of four-dimensional solutions.
+
+phase_summary.csv gives the equilibria and individual final states. certificate.csv checks the sufficient condition for the disease-free outcome at day 600 for the second trajectory at R0 = 0.75. In this example the parameters remain fixed, so the sufficient bound can be applied at any observation time. Run `python matcont/check_phase.py` for an independent one-period return and Floquet calculation and comparison of all four trajectories against DOP853.
 
 ## Independent bifurcation calculations
 
@@ -96,4 +104,4 @@ The cutoff comparison is retrospective and its test dates overlap. Policy sensit
 
 ## Provenance
 
-The previous analysis remains accessible at af448b4ae8486963c0f7a4dbe025c20c3574d4e7. SHA256SUMS.txt covers the replication inputs, outputs and code tracked for this version. Use the exact file bytes (disable Git newline conversion or download the repository ZIP). The run manifest records the execution environment and input/output hashes of the additional comparisons. Computational assistance from OpenAI ChatGPT and Codex was used to develop and run analyses and plotting code. Interpretive responsibility remains with the authors.
+The previous analysis remains accessible at d25213cbced428425e2bbeb0f17abd0b57b624e6. SHA256SUMS.txt covers the replication inputs, outputs and code tracked for this version. Use the exact file bytes (disable Git newline conversion or download the repository ZIP). The run manifest records the execution environment and input/output hashes of the additional comparisons. Computational assistance from OpenAI ChatGPT and Codex was used to develop and run analyses and plotting code. Interpretive responsibility remains with the authors.
