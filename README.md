@@ -10,14 +10,42 @@ The Italian Department of Civil Protection supplied the public aggregate surveil
 | --- | --- |
 | Fig 1 | Balance equations drawn in continuation/figures.py |
 | Figs 2–3 | italy/empirical/validation_05 and italy/rolling |
-| Figs 4–8 | continuation/results and dynamics/hopf. Equilibria are obtained from the mass balance in dynamics/hopf_checks.py. |
+| Figs 4–8 | matcont/results/plot_data.mat, MatCont runs and MATLAB plotting code. Independent calculations in continuation/results and dynamics/hopf. |
 | Figs 9–10 | extension/mask_paths.csv and the reproduction number formula in continuation/figures.py |
 | Figs 11–12 | campaign/data and campaign/checks |
 | Figs 13–14 | certificate/results and extension/run1/release.csv |
 | Figs 15–16 | italy/empirical/feasible_06 and italy/results |
 | Fig 17 and comparative costs | extension/run1/cost.csv, prices.csv, frontiers.csv |
 
-## Bifurcation calculations
+## MatCont diagrams in Figs 4–8
+
+The five bifurcation figures use MatCont 7.6 in MATLAB R2024b Update 10. Install MatCont separately with its compiled limit-cycle routines. See Dhooge et al. [Mathematical and Computer Modelling of Dynamical Systems 14, 147–175](https://doi.org/10.1080/13873950701742754). Run from this repository root. Replace the example MatCont path with the absolute path to the folder containing init.m. Use a fresh MATLAB session.
+
+```matlab
+base = pwd;
+src = fullfile(base,'matcont');
+addpath(src);
+mc = fullfile(base,'MatCont7p6');
+raw = fullfile(base,'reruns','raw');
+data = fullfile(base,'reruns','derived');
+target = fullfile(base,'reruns','article');
+mask_run(mc,raw,'ed12345');
+mkdir(fullfile(raw,'fine'));
+copyfile(fullfile(raw,'eq7.mat'),fullfile(raw,'fine','eq7.mat'));
+mask_run(mc,fullfile(raw,'fine'),'fine4');
+mask_extract(raw,data);
+mask_plot(data,target);
+```
+
+For an exact replot of the archived numerical data, set base, src and target as above, add src to the MATLAB path, then run `mask_plot(fullfile(src,'results'),target)`. This replot uses MATLAB and needs no new continuation run. From the repository root run `python matcont/assemble.py reruns/article` to assemble the TIFF figures and PNG previews. Run `python matcont/check.py` to compare the archived MatCont results against the independent results. Install the Python packages in requirements.txt and the Arial font.
+
+The model file uses R0 as active parameter and kappa as fixed parameter. The disease-free branch and endemic branch are followed separately. The first point of each periodic family is the Hopf predictor, excluded from cycle extrema and stability summaries. The plot uses the calculated Hopf point itself at zero amplitude. The runs starting from either end of the two-Hopf family overlap. Fig 5A joins the two sets of calculated points at R0 = 0.978. The two interpolated peaks agree within 0.00004 people there. For the remaining branches, endpoints away from a labelled bifurcation reflect the chosen continuation range.
+
+The saved MAT file contains all equilibrium coordinates, mesh summaries, cycle extrema, periods, multiplier moduli and the S and I projections used in the figures. The equilibrium structures contain the coordinates in rows S, E, I, H and R0, along with spectral abscissae, turning point and Hopf indices. The five cycle structures follow the order of hopf.csv. The last column of hopf.csv divides the MatCont coefficient by the angular frequency to match the manuscript convention. In sections.csv, branches 4 and 5 are the two subcritical cases, while 6 repeats branch 4 at the higher resolution. The fixed R0 sections in Figs 6 and 7 were located by MatCont user functions. Fold estimates at 60 and 90 intervals are given in fold.csv. For Fig 8 the peak displacement is relative to the upper equilibrium interpolated along the MatCont branch. The square at the fold denotes a stability boundary and is excluded from the stable and unstable subsets.
+
+The Python script continuation/figures.py renders the other figures. It skips Figs 4–8 so it cannot overwrite the MATLAB outputs.
+
+## Independent bifurcation calculations
 
 Run the Python commands below from the repository root with the versions in requirements.txt. The numerical work used Python 3.14.3. All rates for the illustrative dynamics come from campaign/data/configuration.json with kappa and effective transmission varied as specified. In dynamics/hopf_checks.py the argument named beta is the effective transmission coefficient m. For these diagrams beta in the manuscript equals m/0.77. The Italian fits are separate.
 
@@ -25,7 +53,7 @@ Run the Python commands below from the repository root with the versions in requ
 - continuation/compute.py solves a periodic boundary value problem. Branches 1 and 2 approach the same supercritical family from opposite ends. Branch 3 gives the single supercritical case. Branches 4 and 5 are locally subcritical. The two negative target flags on branch 4 request fixed R0 = 1.07. Each row of cycles.csv gives the amplitude above endemic I, period, extrema, largest nontrivial multiplier modulus rho, distance of the trivial multiplier from one, one-period return error, maximum sampled path difference and maximum normalized RMS residual. The corresponding branch files contain S and I in row order, in 201 equally spaced samples including both endpoints. The renderer interpolates along each individual orbit for display.
 - continuation/validate.py independently refines the two cycles at R0 = 1.07 using RK45 and Newton shooting. shooting.csv contains peak states, periods, nontrivial multiplier moduli, residuals and equilibrium spectral abscissa. The 177 collocation results and 20 local shooting results are separate calculations, not a pooled sample. All fold locations for periodic orbits are approximate. No global continuation or homoclinic connection is claimed.
 - continuation/local_check.py refines the first collocation point from each of the five Hopf points using RK45 and Newton shooting at fixed transmission. See local_check.csv. These five refinements are checks of existing collocation solutions. The earlier set of 20 accepted shooting orbits only covers the first four Hopf points.
-- The new article renderer generates 17 numbered TIFFs, previews and each panel in EPS, PNG and TIFF. It does not read the older EPS panels. The archived manifest records inputs and outputs for the new numerical run. Compare numerical values with tolerances across platforms.
+- The archived manifest records the independent collocation run. Compare numerical values with tolerances across platforms.
 
 ## Reading the additional analyses
 
@@ -56,7 +84,7 @@ python continuation/local_check.py reruns/continuation
 python continuation/figures.py reruns/article
 ```
 
-The article renderer reads the archived results, including continuation/results. For plotting a fresh continuation run, change src in continuation/figures.py to the new output folder. Install Arial or provide a compatible font. The older extension/plots.py and legacy/ are retained solely for provenance. They do not produce the current figures. The original MATLAB campaign study uses the commands below. The fitting scripts use fixed random seeds. Numerical results can differ slightly across platforms.
+Install Arial for the figures. The older extension/plots.py and legacy/ are retained solely for provenance. The original MATLAB campaign study uses the commands below. The fitting scripts use fixed random seeds. Numerical results can differ slightly across platforms.
 
 ```matlab
 addpath('campaign/code');
@@ -68,4 +96,4 @@ The cutoff comparison is retrospective and its test dates overlap. Policy sensit
 
 ## Provenance
 
-The previous analysis remains accessible at 7e1ec5f6c2e31b70ae9b42d0e0a529af5245a90a. SHA256SUMS.txt covers the replication inputs, outputs and code tracked for this version. Use the exact file bytes (disable Git newline conversion or download the repository ZIP). The run manifest records the execution environment and input/output hashes of the additional comparisons. Computational assistance from OpenAI ChatGPT and Codex was used to develop and run analyses and plotting code. Interpretive responsibility remains with the authors.
+The previous analysis remains accessible at af448b4ae8486963c0f7a4dbe025c20c3574d4e7. SHA256SUMS.txt covers the replication inputs, outputs and code tracked for this version. Use the exact file bytes (disable Git newline conversion or download the repository ZIP). The run manifest records the execution environment and input/output hashes of the additional comparisons. Computational assistance from OpenAI ChatGPT and Codex was used to develop and run analyses and plotting code. Interpretive responsibility remains with the authors.

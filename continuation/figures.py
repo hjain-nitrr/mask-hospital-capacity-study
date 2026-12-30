@@ -36,84 +36,6 @@ def save(a,n,letter=''):
     plt.close(fig)
 def addkey(a,cols=1,loc='best'):
     a.legend(loc=loc,ncols=cols,handlelength=1.5,handletextpad=.4,columnspacing=.85,borderpad=.3,labelspacing=.28)
-def mark(a,x,y,l,dx=5,dy=4,shape='o'):
-    a.plot(x,y,shape,ms=4.4,mfc='white',mec=grey,mew=1,zorder=6,clip_on=False)
-    a.annotate(l,(x,y),xytext=(dx,dy),textcoords='offset points',fontsize=9,zorder=8)
-def smooth(loop):
-    from scipy.interpolate import CubicSpline
-    t=np.linspace(0,1,loop.shape[1])
-    return CubicSpline(t,loop,axis=1)(np.linspace(0,1,1001))
-def dynamics():
-    d=pd.read_csv(src/'cycles.csv')
-    folds=pd.read_csv(src/'counts.csv').set_index('kappa')
-    def branch(k,lims,ylim,cycles=False):
-        a=panel()
-        f,J,eq,R,_=model(k,cfg)
-        sn=folds.loc[k].Iturn
-        hs=[h for h in roots if h['kappa']==k]
-        knots=sorted(set([0,sn]+[h['infectious'] for h in hs]+[brentq(lambda i:R(eq(i)[1])-lims[1],sn,52)]))
-        for u,v in zip(knots,knots[1:]):
-            x,m=eq((u+v)/2)
-            stable=max(np.linalg.eigvals(J(x,m)).real)<0
-            I=np.linspace(u,v,450)
-            a.plot([R(eq(i)[1]) for i in I],I,color=blue if stable else red,lw=1.65)
-        a.plot([lims[0],1],[0,0],color=blue,lw=1.65);a.plot([1,lims[1]],[0,0],color=red,lw=1.65)
-        if sn>0:mark(a,folds.loc[k].Rturn,sn,'SN',-12 if k!=.01 else -11,10 if k!=.00165 else -15,'s')
-        if not cycles:mark(a,1,0,'TC',-21 if k==.0007 else 5,6,'D')
-        for l,h in enumerate(hs):
-            mark(a,h['R0'],h['infectious'],'H'+(str(l+1) if len(hs)>1 else ''),-15 if l==0 else 4,5 if l==0 else -9)
-        if cycles:
-            m=d[d.kappa==k].sort_values('R0')
-            for q in ['peak','trough']:
-                xx=[hs[0]['R0'],*m.R0];yy=[hs[0]['infectious'],*m[q]]
-                if len(hs)==2:xx.append(hs[1]['R0']);yy.append(hs[1]['infectious'])
-                a.plot(xx,yy,color=violet,lw=1.3)
-        a.set(xlim=lims,ylim=ylim,xlabel=r'$R_0$',ylabel='Infectious population, $I$')
-        a.xaxis.set_major_locator(MaxNLocator(5))
-        return a
-    for l,k,x,y in [('A',.0007,(.88,1.24),(-1,14)),('B',.0014,(.972,1.04),(-.75,10))]:
-        a=branch(k,x,y);a.plot([],[],color=blue,label='Stable');a.plot([],[],color=red,label='Unstable');addkey(a,1,'upper left');save(a,4,l)
-    for l,k,x,y in [('A',.00165,(.958,1.005),(-1,14)),('B',.0018,(.936,1.06),(-2,34))]:
-        a=branch(k,x,y,True);save(a,5,l)
-    for n,k,b,x in [(6,.0039,4,(.64,1.16)),(7,.01,5,(.30,1.08))]:
-        a=branch(k,x,(-3,45));save(a,n,'A')
-        m=d[d.branch==b].reset_index(drop=True)
-        loops=np.load(src/f'branch{b}.npz')['SI']
-        a=panel('3d')
-        for j in np.unique(np.linspace(3,len(m)-1,11,dtype=int)):
-            s,i=smooth(loops[j]);a.plot(np.full_like(s,m.R0[j]),s,i,color=violet if m.rho[j]<1 else red,lw=1.0)
-        a.set_xlabel('$R_0$',labelpad=0);a.set_ylabel('$S$',labelpad=0);a.set_zlabel('$I$',labelpad=0)
-        save(a,n,'B')
-        ids=m.index[np.isclose(m.R0,1.07)] if b==4 else [m.index[m.amplitude==40][0],len(m)-1]
-        for l,j in zip('CD',ids):
-            a=panel();row=m.iloc[j]
-            s,i=smooth(loops[j]);a.plot(s,i,color=violet if row.rho<1 else red)
-            state,_=model(k,cfg)[2](row.Ieq)
-            a.plot(state[0],state[2],'o',color=blue,ms=4)
-            a.set(xlabel='Susceptible population, $S$',ylabel='Infectious population, $I$')
-            if b==4:a.set(xlim=(300,1450),ylim=(-8,190))
-            save(a,n,l)
-    a=panel()
-    for k,col in zip([.0015,.00157,.00165],[blue,red,violet]):
-        f,J,eq,R,_=model(k,cfg);xx=np.linspace(4.15,11,500)
-        yy=[1000*max(np.linalg.eigvals(J(*eq(i))).real) for i in xx]
-        a.plot(xx,yy,label=f'{k:.5f}',color=col)
-    a.axhline(0,color=grey,lw=.7);a.set(xlabel='Endemic infectious population, $I$',ylabel=r'$10^3 \max\,\mathrm{Re}(\zeta)$',ylim=(-1.65,.22));addkey(a,1,'lower left');save(a,8,'A')
-    m=d[d.branch==4];a=panel()
-    for col,sub in [(red,m[m.rho>1]),(violet,m[m.rho<1])]:
-        for q in ['peak','trough']:
-            a.plot(sub.R0,sub[q],color=col,lw=1.5)
-    a.plot(m.R0,m.Ieq,color=blue);a.set(xlabel='$R_0$',ylabel='Infectious population, $I$',xlim=(1.,1.08),ylim=(-6,198))
-    a.plot([1.07]*2,m.loc[np.isclose(m.R0,1.07),'peak'],'o',mec=grey,mfc='white',ms=4)
-    mark(a,roots[3]['R0'],roots[3]['infectious'],'H',-11,4);save(a,8,'B')
-    for l,q,lab in [('C','R0','$R_0$'),('D','rho','Largest nontrivial modulus')]:
-        a=panel();sub=m[m.amplitude>=100]
-        a.plot(sub.amplitude,sub[q],color=grey,lw=.9)
-        for col,u in [(red,sub[sub.rho>1]),(violet,sub[sub.rho<1])]:
-            a.plot(u.amplitude,u[q],'o',color=col,ms=3.4)
-        if q=='rho':a.axhline(1,color=grey,lw=.7)
-        else:a.set_ylim(1.061,1.076)
-        a.set(xlabel='Peak displacement, $A$',ylabel=lab);save(a,8,l)
 def empirical():
     data=pd.read_csv('italy/empirical/validation_05/predictions.csv',parse_dates=['date'])
     for j,w in enumerate(['spring','autumn']):
@@ -280,8 +202,7 @@ export(ax,17)
 
 
 empirical()
-dynamics()
-for n in range(1,18):
+for n in [1,2,3,*range(9,18)]:
     files=sorted([p for p in png.glob(f'Fig{n}*.png') if len(p.stem)==len(f'Fig{n}')+(n!=1)])
     assert len(files)==[1,4,2,2,2,4,4,4,4,3,3,3,3,3,6,4,2][n-1]
     if n==1:canvas=Image.open(files[0]).convert('RGB')
