@@ -1,0 +1,209 @@
+{
+  "schema_version": 2,
+  "claim_id": "endemic_continuation",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "continuation/run.py",
+    "continuation/results"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.14.3"
+      },
+      {
+        "name": "Python",
+        "version": "3.14.3"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.1"
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.1"
+      }
+    ],
+    "hardware": "Windows-11-10.0.26300-SP0"
+  },
+  "mathematics": {
+    "assertion_tested": "Check Hopf crossings against Delta3 roots, verify periodic branches and coexistence with a second solver.",
+    "coefficient_domain": "Rational polynomials and double precision ODEs",
+    "conventions": "Amplitude equals peak I minus endemic I. Stability uses nontrivial multipliers.",
+    "inputs": [
+      "campaign defaults",
+      "five local Hopf points"
+    ],
+    "bounds": {
+      "kappa_values": 8,
+      "cycles": 177,
+      "closure": 5e-05,
+      "shooting_residual": 1e-09
+    },
+    "non_claims": [
+      "No global branch completeness, rigorous cycle existence or homoclinic connection."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-30T07:03:18.146834+00:00",
+    "runtime_seconds": 68.263775,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 600.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "continuation/run.py",
+    "continuation/compute.py",
+    "continuation/isolate.py",
+    "continuation/validate.py",
+    "campaign/data/configuration.json",
+    "dynamics/hopf/hopf_points.json",
+    "dynamics/hopf_checks.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "continuation/run.py",
+      "sha256": "aa53ba5e201df749c9b7f3271aea3a81021d1fed3122e1a808df8f036ba94b05",
+      "sha256_after": "aa53ba5e201df749c9b7f3271aea3a81021d1fed3122e1a808df8f036ba94b05"
+    },
+    {
+      "path": "continuation/compute.py",
+      "sha256": "6aa3690c6ce9eec92699ed5ff816e31232354ce1e35aedf427f3ee57e82d2333",
+      "sha256_after": "6aa3690c6ce9eec92699ed5ff816e31232354ce1e35aedf427f3ee57e82d2333"
+    },
+    {
+      "path": "continuation/isolate.py",
+      "sha256": "662723b998ff90af576e2760e82435b8ac1b571cd513e3c00d11a15ff52c6507",
+      "sha256_after": "662723b998ff90af576e2760e82435b8ac1b571cd513e3c00d11a15ff52c6507"
+    },
+    {
+      "path": "continuation/validate.py",
+      "sha256": "9a2212e516c3533fbef99eac7019679f88b35a3c5a10208b8101fb6aba0fcbd5",
+      "sha256_after": "9a2212e516c3533fbef99eac7019679f88b35a3c5a10208b8101fb6aba0fcbd5"
+    },
+    {
+      "path": "campaign/data/configuration.json",
+      "sha256": "588d9803471b3425e279ed403fba246b22f9bcec38e744d21384c9316089ab74",
+      "sha256_after": "588d9803471b3425e279ed403fba246b22f9bcec38e744d21384c9316089ab74"
+    },
+    {
+      "path": "dynamics/hopf/hopf_points.json",
+      "sha256": "9fa58b27a72dec53e82fd6c51ece8be464ff8472a16bf4c3033674719e375752",
+      "sha256_after": "9fa58b27a72dec53e82fd6c51ece8be464ff8472a16bf4c3033674719e375752"
+    },
+    {
+      "path": "dynamics/hopf_checks.py",
+      "sha256": "538816c2e5cb66e10dfae6f653701b1546b4096bed96e495455915e5b381704a",
+      "sha256_after": "538816c2e5cb66e10dfae6f653701b1546b4096bed96e495455915e5b381704a"
+    }
+  ],
+  "output_directory": "continuation/results",
+  "declared_results": [
+    "continuation/results/cycles.csv",
+    "continuation/results/shooting.csv",
+    "continuation/results/roots.csv",
+    "continuation/results/counts.csv",
+    "continuation/results/branch1.npz",
+    "continuation/results/branch2.npz",
+    "continuation/results/branch3.npz",
+    "continuation/results/branch4.npz",
+    "continuation/results/branch5.npz"
+  ],
+  "outputs": [
+    {
+      "path": "continuation/results/stdout.txt",
+      "sha256": "d2bffbcbc8dc0cc443af31280c18f4cbb46cd6bf8c637dd7c6abb30a04e1a2fe",
+      "kind": "log"
+    },
+    {
+      "path": "continuation/results/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "continuation/results/cycles.csv",
+      "sha256": "edce4301bd98bfa0115c760d195e95116822a71cf2cc1a54ccbd340f6b6f10fc",
+      "kind": "result"
+    },
+    {
+      "path": "continuation/results/shooting.csv",
+      "sha256": "f5b61e0ad15d2b0989bb318162448c468b88fb1defa7482b6eb979aed2dda203",
+      "kind": "result"
+    },
+    {
+      "path": "continuation/results/roots.csv",
+      "sha256": "3a981f4cd6c6ff6d40bfdf986136390c5e92bd10b3313a932d719de102a068b2",
+      "kind": "result"
+    },
+    {
+      "path": "continuation/results/counts.csv",
+      "sha256": "6e944349c7afb14c717ebc185663b716355390e62c08aa2318f3278efea25112",
+      "kind": "result"
+    },
+    {
+      "path": "continuation/results/branch1.npz",
+      "sha256": "759971d3cb827653bff3a9fb8c5920acf75dbf0100dde807c44a0fdee8c893d7",
+      "kind": "result"
+    },
+    {
+      "path": "continuation/results/branch2.npz",
+      "sha256": "802cfcc2d24d1df14c2e0bce8337cd34c9832f2c6c0993a8c2da122fec239517",
+      "kind": "result"
+    },
+    {
+      "path": "continuation/results/branch3.npz",
+      "sha256": "790f18ca0fdfdf9b72c99c9cf9a92da695e7c799a3eb77f397b5ac5d630ab55f",
+      "kind": "result"
+    },
+    {
+      "path": "continuation/results/branch4.npz",
+      "sha256": "c04be0081db7242184a79b76d6d96a9bc56d0ec51badd839d18b74383a65e29e",
+      "kind": "result"
+    },
+    {
+      "path": "continuation/results/branch5.npz",
+      "sha256": "24723ff4f299c51805b8da6eb1aa4f7cebff6d097eb09382f47ee92f6f362ed8",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The contract did not declare execution_artifacts, so its artifact list was not checked against --input.",
+    "The thread cap uses conventional environment variables; a child program may ignore them."
+  ]
+}

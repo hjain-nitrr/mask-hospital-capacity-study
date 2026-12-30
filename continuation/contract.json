@@ -1,0 +1,40 @@
+{
+  "claim_id": "endemic_continuation",
+  "mathematics": {
+    "assertion_tested": "Check Hopf crossings against Delta3 roots, verify periodic branches and coexistence with a second solver.",
+    "coefficient_domain": "Rational polynomials and double precision ODEs",
+    "conventions": "Amplitude equals peak I minus endemic I. Stability uses nontrivial multipliers.",
+    "inputs": [
+      "campaign defaults",
+      "five local Hopf points"
+    ],
+    "bounds": {
+      "kappa_values": 8,
+      "cycles": 177,
+      "closure": 0.00005,
+      "shooting_residual": 1e-9
+    },
+    "non_claims": [
+      "No global branch completeness, rigorous cycle existence or homoclinic connection."
+    ]
+  },
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.14.3"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.1"
+    },
+    {
+      "name": "scipy",
+      "version": "1.18.1"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

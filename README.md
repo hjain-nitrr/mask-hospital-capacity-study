@@ -8,15 +8,23 @@ The Italian Department of Civil Protection supplied the public aggregate surveil
 
 | Manuscript | Source |
 | --- | --- |
-| Fig 1 | Balance equations drawn in extension/plots.py |
+| Fig 1 | Balance equations drawn in continuation/figures.py |
 | Figs 2–3 | italy/empirical/validation_05 and italy/rolling |
-| Figs 4–7 | legacy/ contains twelve original MATLAB vector panels. The private path in each EPS title was replaced with the file name. Original continuation grids and full settings are unavailable. These are qualitative illustrations only. Do not infer precise thresholds or global bifurcations from them. |
-| Fig 8 | dynamics/equilibria and dynamics/hopf, including eigenvalue scans and 20 periodic orbit checks |
-| Figs 9–10 | extension/mask_paths.csv and the reproduction number formula in extension/plots.py |
+| Figs 4–8 | continuation/results and dynamics/hopf. Equilibria are obtained from the mass balance in dynamics/hopf_checks.py. |
+| Figs 9–10 | extension/mask_paths.csv and the reproduction number formula in continuation/figures.py |
 | Figs 11–12 | campaign/data and campaign/checks |
 | Figs 13–14 | certificate/results and extension/run1/release.csv |
 | Figs 15–16 | italy/empirical/feasible_06 and italy/results |
 | Fig 17 and comparative costs | extension/run1/cost.csv, prices.csv, frontiers.csv |
+
+## Bifurcation calculations
+
+Run the Python commands below from the repository root with the versions in requirements.txt. The numerical work used Python 3.14.3. All rates for the illustrative dynamics come from campaign/data/configuration.json with kappa and effective transmission varied as specified. In dynamics/hopf_checks.py the argument named beta is the effective transmission coefficient m. For these diagrams beta in the manuscript equals m/0.77. The Italian fits are separate.
+
+- continuation/isolate.py uses rational polynomial arithmetic for the numerator of the third Hurwitz determinant. The table roots.csv stores rational endpoints and numerical diagnostics. The column accepted checks the upper branch, a conjugate pair and the two other eigenvalues. For all-real spectra the reported real part belongs to the first eigenvalue returned. counts.csv gives turning points and counts for eight coefficients. Zero Iturn denotes a forward branch.
+- continuation/compute.py solves a periodic boundary value problem. Branches 1 and 2 approach the same supercritical family from opposite ends. Branch 3 gives the single supercritical case. Branches 4 and 5 are locally subcritical. The two negative target flags on branch 4 request fixed R0 = 1.07. Each row of cycles.csv gives the amplitude above endemic I, period, extrema, largest nontrivial multiplier modulus rho, distance of the trivial multiplier from one, one-period return error, maximum sampled path difference and maximum normalized RMS residual. The corresponding branch files contain S and I in row order, in 201 equally spaced samples including both endpoints. The renderer interpolates along each individual orbit for display.
+- continuation/validate.py independently refines the two cycles at R0 = 1.07 using RK45 and Newton shooting. shooting.csv contains peak states, periods, nontrivial multiplier moduli, residuals and equilibrium spectral abscissa. The 177 collocation results and 20 local shooting results are separate calculations, not a pooled sample. All fold locations for periodic orbits are approximate. No global continuation or homoclinic connection is claimed.
+- The new article renderer generates 17 numbered TIFFs, previews and each panel in EPS, PNG and TIFF. It does not read the older EPS panels. The archived manifest records inputs and outputs for the new numerical run. Compare numerical values with tolerances across platforms.
 
 ## Reading the additional analyses
 
@@ -42,10 +50,11 @@ python dynamics/hopf_checks.py --config campaign/data/configuration.json --outpu
 python certificate/duration_study.py --config campaign/data/configuration.json --output reruns/certificate
 python italy/empirical/plot_control_trajectories.py --fits italy/empirical/validation_05/results.json --policies italy/empirical/feasible_06/policies.json --output reruns/paths
 python extension/evaluate.py reruns/extension
-python extension/plots.py reruns/article
+python continuation/run.py reruns/continuation
+python continuation/figures.py reruns/article
 ```
 
-The last three commands use the archived results. The current figures are numbered by extension/plots.py. The earlier standalone renderers use a different numbering system. For the original EPS panels, install epstopdf with Ghostscript and Poppler pdftoppm on PATH. Arial is used for new figures. The local author package also supplies converted PDFs. The original MATLAB campaign study uses the commands below. The fitting scripts use fixed random seeds. Numerical results can differ slightly across platforms.
+The article renderer reads the archived results, including continuation/results. For plotting a fresh continuation run, change src in continuation/figures.py to the new output folder. Install Arial or provide a compatible font. The older extension/plots.py and legacy/ are retained solely for provenance. They do not produce the current figures. The original MATLAB campaign study uses the commands below. The fitting scripts use fixed random seeds. Numerical results can differ slightly across platforms.
 
 ```matlab
 addpath('campaign/code');
@@ -57,4 +66,4 @@ The cutoff comparison is retrospective and its test dates overlap. Policy sensit
 
 ## Provenance
 
-The previous analysis remains accessible at 2fe2b77f8580d23bf39a6a3f18f60dff815d05fc. SHA256SUMS.txt covers the replication inputs, outputs and code tracked for this version. Use the exact file bytes (disable Git newline conversion or download the repository ZIP). The run manifest records the execution environment and input/output hashes of the additional comparisons. Computational assistance from OpenAI ChatGPT and Codex was used to develop and run analyses and plotting code. Interpretive responsibility remains with the authors.
+The previous analysis remains accessible at 7e1ec5f6c2e31b70ae9b42d0e0a529af5245a90a. SHA256SUMS.txt covers the replication inputs, outputs and code tracked for this version. Use the exact file bytes (disable Git newline conversion or download the repository ZIP). The run manifest records the execution environment and input/output hashes of the additional comparisons. Computational assistance from OpenAI ChatGPT and Codex was used to develop and run analyses and plotting code. Interpretive responsibility remains with the authors.
