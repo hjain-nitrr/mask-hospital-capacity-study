@@ -34,6 +34,7 @@ mkdir(fullfile(raw,'fine'));
 copyfile(fullfile(raw,'eq7.mat'),fullfile(raw,'fine','eq7.mat'));
 mask_run(mc,fullfile(raw,'fine'),'fine4');
 mask_extract(raw,data);
+portrait_data(raw,data);
 mask_plot(data,target);
 section_run(mc,raw,data);
 phase_plot(data,target);
@@ -42,13 +43,19 @@ hom_extract(raw,fullfile(data,'hom_data'));
 hom_plot(fullfile(data,'hom_data'),target);
 ```
 
-For an exact replot of the archived numerical data, set base, src and target as above, add src to the MATLAB path, then set `data=fullfile(src,'results');` and run `mask_plot(data,target); phase_plot(data,target); hom_plot(fullfile(src,'hom_data'),target);`. The phase script also regenerates the MATLAB trajectory summaries in data. To preserve the exact bytes of the archived results, use a working copy of the results folder. This replot uses MATLAB and needs no new continuation run. From the repository root run `python matcont/assemble.py reruns/article` to assemble the TIFF figures and PNG previews. Run `python matcont/check.py` to compare the archived MatCont results against the independent results. Install the Python packages in requirements.txt and the Arial font.
+For an exact replot of the archived numerical data, set base, src and target as above, add src to the MATLAB path, then set `data=fullfile(src,'results');` and run `mask_plot(data,target); phase_plot(data,target); hom_plot(fullfile(src,'hom_data'),target);`. The phase script also regenerates the MATLAB trajectory summaries in data. To preserve the exact bytes of the archived results, use a working copy of the results folder. This replot uses MATLAB and needs no new continuation run. From the repository root run `python matcont/assemble.py reruns/article` to assemble the TIFF figures and PNG previews. Run `python matcont/check.py` to compare the archived MatCont results against the independent results. Install the Python packages in requirements.txt and the Times New Roman font.
 
 The model file uses R0 as active parameter and kappa as fixed parameter. The disease-free branch and endemic branch are followed separately. The first point of each periodic family is the Hopf predictor, excluded from cycle extrema and stability summaries. The plot uses the calculated Hopf point itself at zero amplitude. The runs starting from either end of the two-Hopf family overlap. Fig 5A joins the two sets of calculated points at R0 = 0.978. The two interpolated peaks agree within 0.00004 people there. For the remaining branches, endpoints away from a labelled bifurcation reflect the chosen continuation range.
 
 The saved MAT file contains all equilibrium coordinates, mesh summaries, cycle extrema, periods, multiplier moduli and the S and I projections used in the figures. The equilibrium structures contain the coordinates in rows S, E, I, H and R0, along with spectral abscissae, turning point and Hopf indices. The five cycle structures follow the order of hopf.csv. The last column of hopf.csv divides the MatCont coefficient by the angular frequency to match the manuscript convention. In sections.csv, branches 4 and 5 are the two subcritical cases, while 6 repeats branch 4 at the higher resolution. The fixed R0 sections in Figs 6 and 7 were located by MatCont user functions. Fold estimates at 60 and 90 intervals are given in fold.csv. For Fig 8 the peak displacement is relative to the upper equilibrium interpolated along the MatCont branch. The square at the fold denotes a stability boundary and is excluded from the stable and unstable subsets.
 
 The Python script continuation/figures.py renders the other figures. It skips Figs 4–8 so it cannot overwrite the MATLAB outputs.
+
+## Figure conventions
+
+The diagram layouts and colours follow the original manuscript. Equilibrium and periodic branches in Figs 4–7 use blue for stable solutions and red for unstable solutions where stability was computed. In Fig 5A–B and the insets of Figs 6A and 7A, each vertical line spans the minimum to maximum I on one corrected periodic orbit. These are ranges at fixed R0. The red and blue colours in Fig 5C–F distinguish the two parameter settings without assigning stability to an entire long-period branch. The black squares in Fig 5E–F are saddles. Fig 7E–F distinguishes starting states by blue and black trajectories. Fig 8A uses separate colours for kappa. The black curve in the threshold contours of Fig 10 is R0 = 1 and each panel has its own range.
+
+matcont/portrait_data.m extracts the S and I collocation nodes of all corrected cycles for the three-dimensional portraits. The arrays in matcont/results/portrait4.mat and portrait5.mat contain 116 and 67 cycles with R as the row of R0 values. They exclude the predictor and use the same ordering as columns 2 onward of the archived lc entries in plot_data.mat. The reference EPS files in legacy are not numerical inputs.
 
 ## Homoclinic bifurcations in Fig 5C–F
 
@@ -105,7 +112,7 @@ python continuation/local_check.py reruns/continuation
 python continuation/figures.py reruns/article
 ```
 
-Install Arial for the figures. The older extension/plots.py and legacy/ are retained solely for provenance. The original MATLAB campaign study uses the commands below. The fitting scripts use fixed random seeds. Numerical results can differ slightly across platforms.
+Install Times New Roman for the figures. The older extension/plots.py and legacy/ are retained solely for provenance. The original MATLAB campaign study uses the commands below. The fitting scripts use fixed random seeds. Numerical results can differ slightly across platforms.
 
 ```matlab
 addpath('campaign/code');

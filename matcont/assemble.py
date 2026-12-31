@@ -6,7 +6,7 @@ import sys, re
 root=Path(sys.argv[1])
 for folder in ['panels/PNG','figure_uploads','figure_previews']:
     (root/folder).mkdir(exist_ok=True,parents=True)
-font=ImageFont.truetype(font_manager.findfont('Arial'),44)
+font=ImageFont.truetype(font_manager.findfont('Times New Roman'),44)
 for n,count in [(4,2),(5,6),(6,4),(7,6),(8,4)]:
     canvas=Image.new('RGB',(2232,837*(count//2)),'white')
     pen=ImageDraw.Draw(canvas)
@@ -27,4 +27,5 @@ for n,count in [(4,2),(5,6),(6,4),(7,6),(8,4)]:
         pen.text((x+16,y),letter,font=font,fill='black')
     canvas.save(root/f'figure_previews/Fig{n}.png',dpi=(300,300))
     canvas.save(root/f'figure_uploads/Fig{n}.tif',compression='tiff_lzw',dpi=(300,300))
+
 

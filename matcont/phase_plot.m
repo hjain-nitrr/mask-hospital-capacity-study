@@ -1,7 +1,7 @@
 function phase_plot(data,target)
 % Fig 7E-F. Use the model from the continuation and the exact R0 sections.
 a=load(fullfile(data,'section075.mat')); k=a.k; fun=mask_mc;
-B=[0 .447 .741];O=[.85 .325 .098];P=[.494 .184 .556];K=[.13 .13 .13];
+B=[0 0 1];O=[1 0 0];P=[0 0 0];K=P;
 cfg=odeset('RelTol',1e-10,'AbsTol',1e-12,'MaxStep',.5,'NonNegative',1:4);
 out=[]; t=0:.25:3000; ph=cell(2,2);
 for j=1:2
@@ -11,9 +11,9 @@ for j=1:2
  fg=figure('Visible','off','Color','w','Units','inches','Position',[1 1 3.72 2.65],...
  'PaperUnits','inches','PaperSize',[3.72 2.65],'PaperPosition',[0 0 3.72 2.65],...
  'Renderer','painters');
- ax=axes('Units','normalized','Position',[.185 .205 .765 .73],'FontName','Arial',...
- 'FontSize',9,'LineWidth',.8,'Box','on','TickDir','in','XColor',K,'YColor',K);
- hold(ax,'on');grid(ax,'off');xlabel('Susceptible population, S','FontSize',10);ylabel('Infectious population, I','FontSize',10);
+ ax=axes('Units','normalized','Position',[.15 .194 .80 .755],'FontName','Times New Roman',...
+ 'FontSize',9,'LineWidth',.8,'Box','off','TickDir','in','XColor',K,'YColor',K);
+ hold(ax,'on');grid(ax,'off');xlabel('S','FontSize',11,'FontAngle','italic');ylabel('I','FontSize',11,'FontAngle','italic');
  hh=gobjects(1,3);
  for l=1:2
     v=[s0(l);12;35;94];[~,y]=ode45(@(t,x)fun{2}(t,x,r,k),t,v,cfg);

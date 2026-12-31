@@ -13,7 +13,9 @@ root=Path.cwd();target=Path(sys.argv[1]);src=root/'continuation/results'
 png=target/'panels/PNG';eps=target/'panels/EPS';tif=target/'panels/TIFF'
 for folder in [png,eps,tif,target/'figure_uploads',target/'figure_previews']:folder.mkdir(exist_ok=True,parents=True)
 blue,red,gold,violet,green,cyan,wine,grey='#0072BD','#D95319','#EDB120','#7E2F8E','#77AC30','#4DBEEE','#A2142F','#33383f'
-plt.rcParams.update({'font.family':'Arial','font.size':9,'mathtext.fontset':'stix','axes.grid':False,'legend.fontsize':8,'axes.labelsize':10,'axes.linewidth':.8,'xtick.direction':'in','ytick.direction':'in','legend.frameon':False,'lines.linewidth':1.35,'ps.fonttype':42,'axes.formatter.useoffset':False})
+mb,mo,mg,mp=blue,red,gold,violet
+blue,red,grey,violet='#0000ff','#ff0000','#000000','#000000'
+plt.rcParams.update({'font.family':'Times New Roman','axes.labelweight':'bold','axes.labelsize':10,'xtick.top':True,'ytick.right':True,'font.size':9,'mathtext.fontset':'stix','axes.grid':False,'legend.fontsize':8,'axes.linewidth':.8,'xtick.direction':'in','ytick.direction':'in','legend.frameon':False,'lines.linewidth':1.15,'ps.fonttype':42,'axes.formatter.useoffset':False})
 def panel(proj=None):
     f=plt.figure(figsize=(3.72,2.65))
     a=f.add_subplot(projection=proj)
@@ -28,6 +30,8 @@ def panel(proj=None):
         a.view_init(25,-54)
     return a
 def save(a,n,letter=''):
+    for label in [a.xaxis.label,a.yaxis.label]:
+        label.set_fontstyle('italic')
     fig=a.figure;name='Fig'+str(n)+letter
     fig.savefig(eps/(name+'.eps'),format='eps',dpi=300)
     fig.savefig(png/(name+'.png'),dpi=300)
@@ -42,12 +46,12 @@ def empirical():
         m=data[data.wave==w]
         for k,y in enumerate(['cases','occupancy']):
             a=panel()
-            for name,c,fill,l in [('smooth_limited',red,'#fae2d8','Capacity-dependent'),('smooth_linear',blue,'#d1e8f9','Linear')]:
+            for name,c,fill,l in [('smooth_limited',red,'#ffdfdf','Capacity-dependent'),('smooth_linear',blue,'#dedeff','Linear')]:
                 a.fill_between(m.date,m[f'{name}_p10_{y}']/1000,m[f'{name}_p90_{y}']/1000,color=fill,zorder=0)
                 a.plot(m.date,m[f'{name}_{y}']/1000,color=c,label=l)
             lo=np.maximum(*[m[f'smooth_{x}_p10_{y}']/1000 for x in ['limited','linear']])
             hi=np.minimum(*[m[f'smooth_{x}_p90_{y}']/1000 for x in ['limited','linear']])
-            a.fill_between(m.date,lo,hi,where=hi>=lo,color='#e3dce9',zorder=1)
+            a.fill_between(m.date,lo,hi,where=hi>=lo,color='#e6dbec',zorder=1)
             a.scatter(m.date,m[y]/1000,c=grey,s=6,label='Observed',zorder=4)
             a.axvline(m[m.split=='train'].date.iloc[-1],lw=.8,color=grey)
             a.xaxis.set_major_locator(mdates.DayLocator(interval=14));a.xaxis.set_major_formatter(mdates.DateFormatter('%d %b'))
@@ -100,10 +104,7 @@ def export(ax,n):
     for a,l in zip(ax.flat,'ABCDEF'):
         a.set_ylabel(a.get_ylabel() or ax.flat[0].get_ylabel())
         if n==9:
-            a.set_xlabel('Time (model days)');addkey(a,2,'upper right')
-        if n==10:
-            a.text(.27 if X==1 else .82,.17,r'$R_0>1$',ha='center',transform=a.transAxes)
-            a.text(.75 if X==1 else .20,.78,r'$R_0<1$',ha='center',transform=a.transAxes)
+            a.set_xlabel('Time (days)');addkey(a,2,'upper right')
         if n==12:a.set_ylim(0,860);addkey(a,2,'upper center')
         if n in [13,14]:
             a.set_ylim(0,82 if n==13 else 360);addkey(a,3 if n==13 else 1,'upper right')
@@ -117,7 +118,7 @@ f,*_=model(.0014,cfg)
 fig,ax=panels(2,2,4.8,sharex=True)
 records=[]
 for j in range(2):
-    for v,col,ls in zip([.3,.6,.9,1] if j==0 else [.2,.46,.7,1],[blue,red,violet,green],['-']*4):
+    for v,col,ls in zip([.3,.6,.9,1] if j==0 else [.2,.46,.7,1],[mb,mo,mg,mp],['-']*4):
         em,p=(v,.46) if j==0 else (.5,v)
         k=.001455*(1-em*p)
         sol=solve_ivp(lambda t,y:f(y,k),(0,100),[1000,50,20,10],method='DOP853',t_eval=np.linspace(0,100,401),rtol=1e-10,atol=1e-12)
@@ -127,7 +128,7 @@ for j in range(2):
             a.plot(sol.t,y,color=col,ls=ls,lw=1.3,label=('$e_m$' if not j else '$p_m$')+f' = {v:g}')
             a.set_xlim(0,100)
     for a,lab in zip(ax[j],['Infectious','Hospitalized']):
-        a.set_ylabel(lab+' (people)');a.set_ylim(0,a.get_ylim()[1]*1.37)
+        a.set_ylabel('$I$' if lab=='Infectious' else '$H$');a.set_ylim(0,a.get_ylim()[1]*1.37)
     ax[j,0].legend(frameon=False,ncols=2,loc='upper right')
 for a in ax[1]:a.set_xlabel('Time (model days)')
 export(ax,9)
@@ -137,8 +138,24 @@ for a,(x,y,X,Y,labx,laby) in zip(ax,[(0,0,1,200,'Mask efficacy','Beds'),(0,0,.00
     u,v=np.meshgrid(np.linspace(x,X,201),np.linspace(y,Y,201))
     beta,em,beds=(.0004,u,v) if X==1 else ((u,v,100) if Y==1 else (u,.5,v))
     R=1500*.8*beta*(1-.46*em)/(.81*(.281+.0014*beds))
-    a.contourf(u if X==1 else u*1000,v,R,[0,1,10],colors=['#d7ebf8','#f7d6c7'])
-    a.contour(u if X==1 else u*1000,v,R,[1],colors=[grey])
+    from matplotlib.colors import LinearSegmentedColormap
+    cmap=LinearSegmentedColormap.from_list('levels',['#38299c','#444bf0','#247dea','#05a4cc','#13bca3','#70bf69','#e6b633','#fbe91a'])
+    horiz=u if X==1 else u*1000
+    levels=np.linspace(R.min(),R.max(),16)
+    a.contourf(horiz,v,R,levels,cmap=cmap)
+    c=a.contour(horiz,v,R,levels[1:-1:2],colors='k',linewidths=.42)
+    places=[]
+    for val,paths in zip(c.levels,c.allsegs):
+        if abs(val-1)<.075 or not len(paths):continue
+        line=max(paths,key=len)
+        if len(line)<2:continue
+        xx,yy=(line/[horiz.max(),v.max()]).T
+        keep=(xx>.105)&(xx<.895)&(yy>.135)&(yy<.865)
+        if keep.sum()>12:places.append(tuple(line[keep][keep.sum()//2]))
+    if places:a.clabel(c,fontsize=8,inline=True,fmt='%.2f',inline_spacing=2,manual=places)
+    level=a.contour(horiz,v,R,[1],colors=[grey],linewidths=1.65)
+    one=level.allsegs[0][0]
+    a.clabel(level,manual=[tuple(one[len(one)//3])],fontsize=9,fmt='1',inline_spacing=3)
     a.set(xlabel=labx,ylabel=laby)
 export(ax,10)
 d=pd.read_csv(root/'campaign/data/pulse_summary.csv')
@@ -162,7 +179,7 @@ for n in [13,14]:
     fig,ax=panels(1,3,2.8,sharey=True)
     for a,(cov,m) in zip(ax,d.groupby('coverage')):
         lines=[('switch_upper','0.9',.9),('switch_upper','1',1),('switch_upper','1.1',1.1)] if n==13 else [('original_time','Original bound',1),('sharper_time','Sharper bound',1),('switch_upper','Numerical transition',1)]
-        for (key,lab,v),col,marker in zip(lines,[blue,red,green],['o','s','^']):
+        for (key,lab,v),col,marker in zip(lines,[blue,red,grey],['o','s','^']):
             q=m[m.seed==v];a.plot(q.beds,q[key],marker=marker,ms=4,color=col,label=lab,lw=1.3)
         a.set_xticks([99,100,101]);a.set(xlim=(98.8,101.2),xlabel='Hospital beds',ylim=(0,65 if n==13 else 295))
     ax[0].set_ylabel('Duration (model days)');export(ax,n)
@@ -170,7 +187,7 @@ pol=json.loads((root/'italy/empirical/feasible_06/policies.json').read_text())
 d=pd.read_csv(root/'italy/results/matched_policy_trajectories.csv')
 fig,ax=panels(3,2,6.7)
 for j,w in enumerate(['spring','autumn']):
-    for name,color,ls,lab in zip(['none','uniform','beds_only','joint'],[grey,green,red,blue],['-']*4,['Baseline','Uniform prevention','Beds only','Joint']):
+    for name,color,ls,lab in zip(['none','uniform','beds_only','joint'],[grey,mp,red,blue],['--','-','-','-'],['Baseline','Uniform prevention','Beds only','Joint']):
         p=next(x for x in pol if x['wave']==w and x['budget']==.04 and x['bed_weight']==1 and x['policy']==name)
         q=d[(d.wave==w)&(d.policy==name)]
         if name in ['uniform','joint']:ax[0,j].stairs(np.array(p['prevention'])*100,np.arange(7)*7,baseline=None,label=lab,color=color,ls=ls,lw=1.6)
@@ -189,11 +206,11 @@ for j,w in enumerate(['spring','autumn']):
         v=m[m.draw=='primary'].break_even.iloc[0]
         lo,hi=m[m.draw!='primary'].break_even.quantile([.1,.9])
         x=np.geomspace(.0005,.05,200)
-        a.fill_between(x,x/hi,x/lo,color='#cfe5f7' if g==.04 else '#f9e0d5',zorder=0)
+        a.fill_between(x,x/hi,x/lo,color='#dedeff' if g==.04 else '#ffdfdf',zorder=0)
         if g==.04:low1,high1=x/hi,x/lo
         else:
             l,h=np.maximum(low1,x/hi),np.minimum(high1,x/lo)
-            a.fill_between(x,l,h,where=h>=l,color='#e3dce9',zorder=1)
+            a.fill_between(x,l,h,where=h>=l,color='#e6dbec',zorder=1)
         a.loglog(x,x/v,color=col,ls='-',label=f'g = {g:.2f}')
         a.scatter(v,1,s=24,color=col,zorder=6)
     a.axhline(1,color=grey,ls='-',lw=1);a.set(xlabel='Relative unit price of beds',ylim=(.01,100),xlim=(.0005,.05))
@@ -217,5 +234,3 @@ for n in [1,2,3,*range(9,18)]:
             pen.text((x+16,y),'ABCDEF'[j],font=font,fill='black')
     canvas.save(target/'figure_previews'/f'Fig{n}.png',dpi=(300,300))
     canvas.save(target/'figure_uploads'/f'Fig{n}.tif',compression='tiff_lzw',dpi=(300,300))
-
-
