@@ -1,0 +1,45 @@
+{
+  "claim_id": "saddle_loops",
+  "mathematics": {
+    "assertion_tested": "Two finite MatCont Hom solutions satisfy the saddle projections and have small signed splitting with a change of sign at either side of the estimated R0.",
+    "coefficient_domain": "Double precision",
+    "conventions": "State order S,E,I,H. Match E,I,H at an outgoing maximum of I. Residual is outgoing S minus returning S.",
+    "inputs": [
+      "campaign/data/configuration.json",
+      "MatCont Hom orbits on 140 intervals"
+    ],
+    "bounds": {
+      "kappa": [
+        0.0018,
+        0.01
+      ],
+      "perturbation": 0.000001,
+      "added_days_per_end": 500,
+      "relative_tolerance": 2e-7,
+      "endpoint_limit": 0.001,
+      "relative_gap_limit": 0.01
+    },
+    "non_claims": [
+      "Finite-interval evidence only. No rigorous existence, uniqueness or stability theorem."
+    ]
+  },
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.14.3"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.1"
+    },
+    {
+      "name": "scipy",
+      "version": "1.18.1"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "schema_version": 2,
+  "claim_id": "saddle_loops",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "matcont/hom_verify.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.14.3"
+      },
+      {
+        "name": "Python",
+        "version": "3.14.3"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.1"
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.1"
+      }
+    ],
+    "hardware": "Windows-11-10.0.26300-SP0"
+  },
+  "mathematics": {
+    "assertion_tested": "Two finite MatCont Hom solutions satisfy the saddle projections and have small signed splitting with a change of sign at either side of the estimated R0.",
+    "coefficient_domain": "Double precision",
+    "conventions": "State order S,E,I,H. Match E,I,H at an outgoing maximum of I. Residual is outgoing S minus returning S.",
+    "inputs": [
+      "campaign/data/configuration.json",
+      "MatCont Hom orbits on 140 intervals"
+    ],
+    "bounds": {
+      "kappa": [
+        0.0018,
+        0.01
+      ],
+      "perturbation": 1e-06,
+      "added_days_per_end": 500,
+      "relative_tolerance": 2e-07,
+      "endpoint_limit": 0.001,
+      "relative_gap_limit": 0.01
+    },
+    "non_claims": [
+      "Finite-interval evidence only. No rigorous existence, uniqueness or stability theorem."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-31T08:34:25.814464+00:00",
+    "runtime_seconds": 6.308761,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 180.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "matcont/hom_data/hom3_3.mat",
+    "matcont/hom_data/hom5_3.mat",
+    "campaign/data/configuration.json",
+    "dynamics/hopf_checks.py",
+    "matcont/hom_verify.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "matcont/hom_data/hom3_3.mat",
+      "sha256": "3f5bd3712a6052ff5e472a3837c0319ffc3a8afd57307ab57507fd24ad1938cc",
+      "sha256_after": "3f5bd3712a6052ff5e472a3837c0319ffc3a8afd57307ab57507fd24ad1938cc"
+    },
+    {
+      "path": "matcont/hom_data/hom5_3.mat",
+      "sha256": "9919ecae5845e7d5db457ccc4a588c5734160cf473f68c07880fe85f52baca6c",
+      "sha256_after": "9919ecae5845e7d5db457ccc4a588c5734160cf473f68c07880fe85f52baca6c"
+    },
+    {
+      "path": "campaign/data/configuration.json",
+      "sha256": "588d9803471b3425e279ed403fba246b22f9bcec38e744d21384c9316089ab74",
+      "sha256_after": "588d9803471b3425e279ed403fba246b22f9bcec38e744d21384c9316089ab74"
+    },
+    {
+      "path": "dynamics/hopf_checks.py",
+      "sha256": "538816c2e5cb66e10dfae6f653701b1546b4096bed96e495455915e5b381704a",
+      "sha256_after": "538816c2e5cb66e10dfae6f653701b1546b4096bed96e495455915e5b381704a"
+    },
+    {
+      "path": "matcont/hom_verify.py",
+      "sha256": "b6e5f04b87567f981af8a94a6bddd5cf995068e800245e7e26f3e1421423b0f9",
+      "sha256_after": "b6e5f04b87567f981af8a94a6bddd5cf995068e800245e7e26f3e1421423b0f9"
+    }
+  ],
+  "output_directory": "matcont/hom_results",
+  "declared_results": [
+    "matcont/hom_results/matching.csv"
+  ],
+  "outputs": [
+    {
+      "path": "matcont/hom_results/stdout.txt",
+      "sha256": "503f2ad5ab22e5178d0c9bda95b537e4b2d18eb8a82c1185240c30f4c0cddac8",
+      "kind": "log"
+    },
+    {
+      "path": "matcont/hom_results/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "matcont/hom_results/matching.csv",
+      "sha256": "820695b02dee9e8e4f7fd60a444e0e2ce4a3fca1ebf7cfdf539d3fb02b6f4433",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The contract did not declare execution_artifacts, so its artifact list was not checked against --input.",
+    "The thread cap uses conventional environment variables; a child program may ignore them."
+  ]
+}
