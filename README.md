@@ -35,10 +35,12 @@ copyfile(fullfile(raw,'eq7.mat'),fullfile(raw,'fine','eq7.mat'));
 mask_run(mc,fullfile(raw,'fine'),'fine4');
 mask_extract(raw,data);
 portrait_data(raw,data);
+hom_run(mc,raw);
+original_data(raw,data);
+phase_sides(data);
 mask_plot(data,target);
 section_run(mc,raw,data);
 phase_plot(data,target);
-hom_run(mc,raw);
 hom_extract(raw,fullfile(data,'hom_data'));
 hom_plot(fullfile(data,'hom_data'),target);
 ```
@@ -53,9 +55,11 @@ The Python script continuation/figures.py renders the other figures. It skips Fi
 
 ## Figure conventions
 
-The diagram layouts and colours follow the original manuscript. Equilibrium and periodic branches in Figs 4–7 use blue for stable solutions and red for unstable solutions where stability was computed. In Fig 5A–B and the insets of Figs 6A and 7A, each vertical line spans the minimum to maximum I on one corrected periodic orbit. These are ranges at fixed R0. The red and blue colours in Fig 5C–F distinguish the two parameter settings without assigning stability to an entire long-period branch. The black squares in Fig 5E–F are saddles. Fig 7E–F distinguishes starting states by blue and black trajectories. Fig 8A uses separate colours for kappa. The black curve in the threshold contours of Fig 10 is R0 = 1 and each panel has its own range.
+The equilibrium branches in Figs 4–7 are blue when stable and red when unstable. The vertical lines in Fig 5A–B span the range of I, with shape-preserving interpolation between the MatCont samples for display. The same ranges are plotted at individual cycles in the insets of Figs 6A and 7A. Fig 6B uses red and blue for the two stability classes. The single colours in Fig 5C–F and Fig 7B identify families. Stability is reported only where multipliers were checked.
 
-matcont/portrait_data.m extracts the S and I collocation nodes of all corrected cycles for the three-dimensional portraits. The arrays in matcont/results/portrait4.mat and portrait5.mat contain 116 and 67 cycles with R as the row of R0 values. They exclude the predictor and use the same ordering as columns 2 onward of the archived lc entries in plot_data.mat. The reference EPS files in legacy are not numerical inputs.
+The two arrays portrait4.mat and portrait5.mat contain S and I for the 116 and 67 periodic solutions in the original runs (predictors excluded). original_data.m extracts additional segments of the existing long runs from hom_run.m. range3.mat extends Fig 5B with indices 61 through 115. range5.mat extends Fig 7A–B with indices 54 through 168. The extrema use the local collocation polynomials. No new continuation or sensitivity estimates are included in the earlier counts. The two starting states in Fig 7E are identified by red (660) and blue (840). Both trajectories in Fig 7F are blue. Black curves in Fig 6C–D and Fig 7E denote computed periodic orbits.
+
+In Fig 6C–D, phase_sides.m uses the equilibrium and the smaller cycle at its maximum I in continuation/results/shooting.csv. The displacements from equilibrium are multiplied by 0.94 and 1.06. Both initial states are followed for 12000 model days. sides.csv gives each initial condition and the minimum and maximum of I during the final 1000 days. sides1.mat and sides2.mat retain the plotted trajectories up to days 6000 and 6700 respectively at quarter-day intervals. The red inner trajectory in D is the blue trajectory in C. Run `python matcont/check_sides.py` to check the plotted projections, the late extrema and the long-cycle indices. Use `mask_plot(data,target,true); phase_plot(data,target);` to regenerate only the twelve panels corresponding to the old artwork. Files in legacy preserve the historical figures and are not used as numerical inputs.
 
 ## Homoclinic bifurcations in Fig 5C–F
 

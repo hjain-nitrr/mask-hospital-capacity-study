@@ -1,17 +1,20 @@
-function mask_plot(data,target)
+function mask_plot(data,target,onlyOriginal)
+if nargin<3,onlyOriginal=false;end
 % Replot MatCont branches with native MATLAB graphics. Output is relative to target.
 load(fullfile(data,'plot_data.mat'),'eq','lc','hopf');
 B=[0 0 1];O=[1 0 0];P=B;K=[0 0 0];
 for d={'PNG','EPS','TIFF','FIG'}
  folder=fullfile(target,'panels',d{1});if ~isfolder(folder),mkdir(folder);end
 end
-X={[.954 1.09],[.96 1.04],[.951 1.015],[.934 1.065],[.5 1.4],[.22 1.04]};
-Y={[-.025 8],[-.045 14],[-.052 15],[-.12 33],[-.16 45],[-.18 48]};
+X={[.954 1.09],[.96 1.04],[.95 1.022],[.923 1.068],[.5 1.4],[.22 1.04]};
+Y={[-.025 8.8],[-.045 15],[-.052 15],[-.12 33],[-.16 45],[-.18 48]};
 names={'Fig4A','Fig4B','Fig5A','Fig5B','Fig6A','Fig7A'};
 jj=[1 2 5 6 7 8];
 for z=1:6
  a=eq{jj(z)};start('R_0','I');set(gca,'Box','off','Layer','bottom')
- xlim(X{z});ylim(Y{z});
+ xlim(X{z});ylim(Y{z});set(gca,'FontSize',10,'LineWidth',.56,'Position',[.13 .185 .775 .745]); 
+ set([get(gca,'XLabel') get(gca,'YLabel')],'FontSize',11,'FontWeight','bold')
+ if z==1,xticks(.96:.02:1.08);yticks(0:2:8);elseif z==2,xticks(.96:.02:1.04);yticks(0:5:15);end
  if z==3 || z==4
     if z==3
        u=lc{1};v=lc{2};p=find(u.R<=.978 & (1:numel(u.R))>1); q=fliplr(find(v.R>.978 & (1:numel(v.R))>1));
@@ -21,28 +24,32 @@ for z=1:6
        assert(all(diff(rr)>0))
     else
        u=lc{3};p=2:length(u.R);rr=[hopf(3,2) u.R(p)];ma=[hopf(3,3) u.peak(p)];mi=[hopf(3,3) u.low(p)];
+       ext=load(fullfile(data,'range3.mat'));rr=[rr ext.R];mi=[mi ext.low];ma=[ma ext.peak];assert(all(diff(rr)<0));
     end
     % Vertical sections represent the range of I attained on one periodic orbit.
-    line([rr;rr],[mi;ma],'Color',B,'LineWidth',.46);
+    % Interpolate the envelope only for drawing the dense vertical strokes.
+    % The data files retain the original MatCont node spacing.
+    q=linspace(rr(1),rr(end),145);
+    line([q;q],[interp1(rr,mi,q,'pchip');interp1(rr,ma,q,'pchip')],'Color',B,'LineWidth',.24);
     plot(rr,ma,'Color',B,'LineWidth',.63);plot(rr,mi,'Color',B,'LineWidth',.63)
  end
- line([X{z}(1) 1],[0 0],'Color',B,'LineWidth',1.1);
- line([1 X{z}(2)],[0 0],'Color',O,'LineWidth',1.1);
+ line([X{z}(1) 1],[0 0],'Color',B,'LineWidth',.74);
+ line([1 X{z}(2)],[0 0],'Color',O,'LineWidth',.74);
  cuts=unique([1 a.lp a.hi size(a.X,2)]);
  for k=2:length(cuts)
     ix=cuts(k-1):cuts(k);c=B;if a.spec(ix(ceil(end/2)))>0,c=O;end
     rx=a.X(5,ix);iy=a.X(3,ix);
     if k==2,rx=[1 rx];iy=[0 iy];end
-    plot(rx,iy,'Color',c,'LineWidth',1.05);
+    plot(rx,iy,'Color',c,'LineWidth',.76);
  end
  if ~isempty(a.lp)
     dx=-.047;dy=0;
     if z==5 || z==6,dx=.053;end
     if z==3,dy=-.026;end
-    if z==4,dx=.049;dy=-.012;end
+    if z==4,dx=-.051;dy=-.012;end
     mark(a.X(5,a.lp),a.X(3,a.lp),'SN',dx,dy,'o');
  end
- if z==1,mark(1,0,'TC',-.055,.062,'o');elseif z==2,mark(1,0,'TC',.054,.057,'o');else,plot(1,0,'k.','MarkerSize',6);end
+ plot(1,0,'k.','MarkerSize',6);
  for k=1:length(a.hi)
     l='H';dx=.035;dy=.055;
     if numel(a.hi)>1,l=['H_' num2str(k)];dx=-.037;dy=.06;end
@@ -52,17 +59,22 @@ for z=1:6
  end
  if z>=5
     base=gca;u=lc{z-1};r=a.X(5,a.hi);iy=a.X(3,a.hi);
-    if z==5,xx=[.58 .295 .335 .25];else,xx=[.555 .263 .385 .32];end
+    if z==5,xx=[.589 .343 .297 .202];else,xx=[.57 .316 .32 .249];end
+    if z==6
+       ext=load(fullfile(data,'range5.mat'));
+       u.R=[u.R ext.R];u.peak=[u.peak ext.peak];u.low=[u.low ext.low];
+    end
     pos=base.Position;
     annotation('arrow',[xx(1)+.115 pos(1)+(r-X{z}(1))/diff(X{z})*pos(3)+.005],...
       [xx(2)+xx(4)+.012 pos(2)+(iy-Y{z}(1))/diff(Y{z})*pos(4)-.016],...
       'LineWidth',.6,'HeadWidth',4,'HeadLength',5);
     axes('Position',xx,'FontName','Times New Roman','FontSize',7.5,'Box','off','LineWidth',.55,'XColor',K,'YColor',K);hold on
     if z==5, ii={2:u.lp,u.lp:length(u.R)};xlim([1.005 1.077]);ylim([0 200]);xticks([1.02 1.05 1.07]);
-    else,ii={2:length(u.R)};xlim([.64 .83]);ylim([0 185]);xticks([.65 .73 .81]);end
+    else,ii={2:length(u.R)};xlim([.64 .96]);ylim([0 435]);xticks([.7 .8 .9]);end
+    xlabel('R_0','FontSize',8,'FontAngle','italic');ylabel('I','FontSize',8,'FontAngle','italic');
     for b=1:numel(ii)
        id=ii{b}; c=O;if b==2,c=B;end
-       line([u.R(id);u.R(id)],[u.low(id);u.peak(id)],'Color',c,'LineWidth',.32)
+       line([u.R(id);u.R(id)],[u.low(id);u.peak(id)],'Color',c,'LineWidth',.26)
        plot(u.R(id),u.peak(id),'Color',c,'LineWidth',.65);
        plot(u.R(id),u.low(id),'Color',c,'LineWidth',.65);
     end
@@ -72,20 +84,45 @@ end
 for n=6:7
  a=eq{n+1};u=lc{n-2};
  name=sprintf('Fig%d',n);
- start('R_0','S');set(gca,'Position',[.135 .19 .765 .78]);zlabel('I','FontSize',12,'FontAngle','italic');view(31,20);set(gca,'BoxStyle','back','XTickLabelRotation',0,'YTickLabelRotation',0,'FontSize',8.5);
+ if n==6,start('R_0','S');view(34,17);else,start('S','R_0');view(32,18);end
+ set(gca,'Position',[.135 .19 .765 .78]);zlabel('I','FontSize',12,'FontAngle','italic');set(gca,'BoxStyle','back','XTickLabelRotation',0,'YTickLabelRotation',0,'FontSize',8.5);
  L=load(fullfile(data,sprintf('portrait%d.mat',n-2)));
  assert(max(abs(L.R-u.R(2:end)))<1e-12);
+ if n==7,ext=load(fullfile(data,'range5.mat'));L.R=[L.R ext.R];L.S=[L.S ext.S];L.I=[L.I ext.I];end
  for ix=1:length(L.R)
-   c=O;if u.rho(ix+1)<1,c=B;end
-   plot3(repmat(L.R(ix),size(L.S,1),1),L.S(:,ix),L.I(:,ix),'Color',c,'LineWidth',.49);
+   c=O;if n==6 && u.rho(ix+1)<1,c=B;end
+   r=repmat(L.R(ix),size(L.S,1),1);
+   if n==6,plot3(r,L.S(:,ix),L.I(:,ix),'Color',c,'LineWidth',.42);
+   else,plot3(L.S(:,ix),r,L.I(:,ix),'Color',c,'LineWidth',.39);end
  end
- if n==6,xlim([1 1.08]);xticks(1:.02:1.08);ylim([300 1450]);zlim([0 200]);
- else,xlim([.63 .84]);xticks(.65:.05:.83);ylim([200 950]);zlim([0 180]);end
+ if n==6,xlim([1 1.08]);xticks(1:.02:1.08);ylim([300 1450]);yticks([500 1000 1400]);zlim([0 200]);
+ else,xlim([100 1500]);xticks([500 1000 1500]);ylim([.63 .96]);yticks(.7:.1:.9);zlim([0 430]);end
  finish([name 'B']);
  for h=1:2
+    if n==7 && onlyOriginal,continue,end
+    if n==6
+       start('S','I');set(gca,'Box','off','LineWidth',.58,'Position',[.132 .18 .785 .753],'FontSize',10)
+       xlim([270 1460]);ylim([0 205]);
+       if h==1
+          inside=load(fullfile(data,'sides1.mat'));plot(inside.S,inside.I,'Color',B,'LineWidth',.52)
+          ix=u.rt(1);y=u.loops{u.ids==ix};plot(y(1,:),y(2,:),'k','LineWidth',1.08);
+          plot(inside.e(1),inside.e(3),'k.','MarkerSize',5)
+          pointer(907,154,585,128,'Unstable limit cycle');
+          pointer(951,82,inside.e(1),inside.e(3),{'Stable endemic','equilibrium point'});
+       else
+          inside=load(fullfile(data,'sides1.mat'));outside=load(fullfile(data,'sides2.mat'));
+          plot(inside.S,inside.I,'Color',O,'LineWidth',.55)
+          plot(outside.S,outside.I,'Color',B,'LineWidth',.55)
+          ix=u.rt(2);y=u.loops{u.ids==ix};plot(y(1,:),y(2,:),'k','LineWidth',1.08)
+          plot(inside.e(1),inside.e(3),'k.','MarkerSize',5)
+          pointer(850,188,626,173,'Stable limit cycle');
+          pointer(1020,132,inside.e(1),inside.e(3),{'Stable endemic','equilibrium point'});
+       end
+       finish([name char('B'+h)]);continue
+    end
     ix=u.rt(h);y=u.loops{u.ids==ix};c=O;if u.rho(ix)<1,c=B;end
     start('S','I');set(gca,'Box','off')
-    plot(y(1,:),y(2,:),'Color',c,'LineWidth',1.1);
+    plot(y(1,:),y(2,:),'Color',c,'LineWidth',.74);
     m=a.lp:size(a.X,2);xy=interp1(a.X(5,m),a.X([1 3],m)',u.R(ix),'pchip');
     plot(xy(1),xy(2),'o','MarkerSize',3.4,'MarkerFaceColor',B,'Color',B);
     if n==6,xlim([300 1450]);ylim([0 190]);elseif h==1,xlim([400 740]);ylim([0 80]);else,xlim([220 980]);ylim([0 172]);end
@@ -98,6 +135,7 @@ for n=6:7
     finish([name char('B'+h)]);
  end
 end
+if onlyOriginal,return,end
 start('Endemic infectious population, I','10^3 max Re(\zeta)');
 cols=[B;O;K];hh=gobjects(1,3);
 for j=1:3
@@ -127,6 +165,12 @@ for l=1:2
  end
  plot(u.A(lp),yy(lp),'s','Color',K,'MarkerFaceColor','w','MarkerSize',4);
  finish(['Fig8' char('B'+l)]);
+end
+function pointer(tx,ty,px,py,lab)
+ ax=gca;pos=ax.Position;xx=xlim;yy=ylim;
+ text(tx,ty,lab,'FontName','Times New Roman','FontAngle','italic','FontWeight','bold','FontSize',8.3);
+ annotation('arrow',pos(1)+([tx-10 px]-xx(1))/diff(xx)*pos(3),...
+ pos(2)+([ty-2 py]-yy(1))/diff(yy)*pos(4),'HeadWidth',4,'HeadLength',5,'LineWidth',.45)
 end
 function start(xlab,ylab)
  figure('Visible','off','Color','w','Units','inches','Position',[1 1 3.72 2.65],...
