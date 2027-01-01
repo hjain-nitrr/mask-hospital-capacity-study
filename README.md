@@ -15,7 +15,11 @@ The Italian Department of Civil Protection supplied the public aggregate surveil
 | Figs 11–12 | campaign/data and campaign/checks |
 | Figs 13–14 | certificate/results and extension/run1/release.csv |
 | Figs 15–16 | italy/empirical/feasible_06 and italy/results |
-| Fig 17 and comparative costs | extension/run1/cost.csv, prices.csv, frontiers.csv |
+| Fig 17 and comparative costs | extension/run1/prices.csv for Fig 17. revision/results/cost.csv and revision/results/frontier.csv for the expanded comparisons |
+
+## Revised empirical and economic analysis
+
+See [revision/README.md](revision/README.md) for the additional 2021 extract, fitting diagnostics, mortality scenarios, execution commands and checks. The 114 original daily records and 57 additional daily records include one initialization day for each interval. The 2020 runs remain available for reproducibility. Use revision/results/frontier.csv with comparison equal to expanded for the manuscript's incremental results. The earlier restricted set in extension/run1/frontiers.csv omits the early and uniform schedules.
 
 ## MatCont diagrams in Figs 4–8
 
@@ -128,4 +132,4 @@ The cutoff comparison is retrospective and its test dates overlap. Policy sensit
 
 ## Provenance
 
-The previous analysis remains accessible at d25213cbced428425e2bbeb0f17abd0b57b624e6. SHA256SUMS.txt covers the replication inputs, outputs and code tracked for this version. Use the exact file bytes (disable Git newline conversion or download the repository ZIP). The run manifest records the execution environment and input/output hashes of the additional comparisons. Computational assistance from OpenAI ChatGPT and Codex was used to develop and run analyses and plotting code. Interpretive responsibility remains with the authors.
+The previous analysis remains accessible at b29aa9e0776532abc8ec453ee2f306cc63dacd7b. SHA256SUMS.txt covers the replication inputs, outputs and code tracked for this version. Use the exact file bytes (disable Git newline conversion or download the repository ZIP). The run manifest records the execution environment and input/output hashes of the additional comparisons. Computational assistance from OpenAI ChatGPT and Codex was used to develop and run analyses and plotting code. Interpretive responsibility remains with the authors.

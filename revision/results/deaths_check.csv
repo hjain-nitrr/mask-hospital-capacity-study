@@ -1,0 +1,11 @@
+wave,mode,xi,reported,model_deaths
+spring,fixed_exit,10.0,23651,7340.486276042031
+spring,fixed_exit,1.0,23651,2587.247918805957
+spring,fixed_exit,0.5,23651,2323.1762209093317
+spring,fixed_recovery,1.0,23651,2613.902820953381
+spring,fixed_recovery,0.5,23651,2343.8611508900885
+autumn,fixed_exit,10.0,15060,17126.218623198885
+autumn,fixed_exit,1.0,15060,12796.94429008053
+autumn,fixed_exit,0.5,15060,12556.426996941844
+autumn,fixed_recovery,1.0,15060,12824.108451069093
+autumn,fixed_recovery,0.5,15060,12576.538915426572
